@@ -1,9 +1,10 @@
-# # Säkerhet i projektet
+# Säkerhet i projektet
 
-### ### Backend
+### Backend
 - Alla skyddade endpoints kräver en `Authorization`-header med JWT-token
 - Rate limiter per email-adress vid Login (skyddar mot distribuerade attacker)
-- Max längd på lösenord - skydd mot DoS (resursförbrukning). Hashning (bcrypt/argon2/scrypt) är medvetet dyr.
-Om en angripare skickar extremt långa lösenord (t.ex. flera MB) servern måste läsa/parsa hela strängen.
+- Max längd på lösenord - skydd mot DoS (resursförbrukning). Hashning (bcrypt/argon2/scrypt) är medvetet dyr. Om en angripare skickar extremt långa lösenord (t.ex. flera MB) servern måste läsa/parsa hela strängen.
+- Roller ?
 
-### ### Frontend
+### Frontend
+- Roller ?
