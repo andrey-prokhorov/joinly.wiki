@@ -5,6 +5,31 @@
 * försöka undvika merge konflikter
 * diskuterar löpande dokumentation - speciellt för säkerhet
 
+# Möte Grupp SAPP - Torsdag 5 februari
+
+Scope på leveransen
+User Stories
+Prioritering
+Vem gör vad
+
+Pratar om:
+MUI
+Co pilot i repot
+—
+Databas
+Seed data
+Fake user
+
+
+- Events i DB - registrera events
+- Swagger för node -  lista API points
+- Eventet har en tid: start och stop
+- Event definitionen
+- namn
+
+chat funktion inom ett Event - viktig
+
+
 # Möte Grupp SAPP - Torsdag 22 januari
 
 Syfte: Återkoppling efter föreläsning på onsdag
