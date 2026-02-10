@@ -12,21 +12,21 @@ I praktiken ska alla moment representeras i kod som automatiseras som kontinuerl
 ## Bakgrundsbeskrivning
 Moderna webbaserade och sociala applikationer utvecklas i miljöer där kraven på förändringstakt, stabilitet och säkerhet är höga. För att möta dessa krav används idag arbetssätt där:
 
-✅ funktionalitet utvecklas och integreras löpande
-✅ testning och kvalitetssäkring automatiseras
-✅ driftsättning sker kontinuerligt och reproducerbart
-✅ säkerhet och integritet hanteras tidigt i processen
+* ✅ funktionalitet utvecklas och integreras löpande
+* ✅ testning och kvalitetssäkring automatiseras
+* ✅ driftsättning sker kontinuerligt och reproducerbart
+* ✅ säkerhet och integritet hanteras tidigt i processen
 
 Projektuppgiften är utformad för att ge er praktisk erfarenhet av dessa principer, med särskilt fokus på CI och säker systemutveckling.
 
 ## Varför ska ni utföra detta arbete?
 Genom projektet ska ni träna er på att:
 
-* planera och strukturera krav för kontinuerlig utveckling
-❌ bryta ned funktionalitet genom feature slicing och user flows
-❌ formulera funktionella krav som beteenden och scenarier (BDD)
-* bygga och använda automatiserade CI-pipelines
-* integrera säkerhet, identitet och integritet i utvecklingsflödet
+* * planera och strukturera krav för kontinuerlig utveckling
+* ❌ bryta ned funktionalitet genom feature slicing och user flows
+* ❌ formulera funktionella krav som beteenden och scenarier (BDD)
+* * bygga och använda automatiserade CI-pipelines
+* * integrera säkerhet, identitet och integritet i utvecklingsflödet
 
 Projektet syftar till att utveckla både teknisk förståelse och förmåga att arbeta strukturerat och reflekterande i ett modernt utvecklingsteam.
 
@@ -64,12 +64,12 @@ Ni förväntas själva:
 
 Arbetet ska bland annat innefatta:
 
-❌ Feature slicing – funktionalitet delas upp i vertikala, värdeskapande delar
-❌ User flows – beskrivning av hur användare interagerar med systemet
-❌ BDD / beteendebeskrivningar – scenarier som grund för utveckling och test
-✅ Versionshantering med git – arbete i feature branches
-✅ CI/CD-pipelines – automatiserad build, test och deployment
-✅ Säkerhet och integritet – grundläggande skydd av data, identitet och åtkomst
+* ❌ Feature slicing – funktionalitet delas upp i vertikala, värdeskapande delar
+* ❌ User flows – beskrivning av hur användare interagerar med systemet
+* ❌ BDD / beteendebeskrivningar – scenarier som grund för utveckling och test
+* ✅ Versionshantering med git – arbete i feature branches
+* ✅ CI/CD-pipelines – automatiserad build, test och deployment
+* ✅ Säkerhet och integritet – grundläggande skydd av data, identitet och åtkomst
 
 ## Användning av AI-stöd
 AI-baserade verktyg (t.ex. kodassistenter eller språkmodeller) får användas som stöd i arbetet, exempelvis för:
