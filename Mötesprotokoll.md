@@ -1,4 +1,4 @@
-# Möte Grupp SAPP - Tisdag 10 februari
+# Mötesprotokoll - Tisdag 10 februari
 
 * diskuterar superadmin
 * diskutera hur chat ska byggas
@@ -6,7 +6,7 @@
 * diskuterar löpande dokumentation - speciellt för säkerhet
 * underlag för säkerhet: IMY beslut ang SportAdmin 260126 . I pdf rapporten finns detaljerna, https://www.imy.se/tillsyner/sportadmin-i-skandinavien-ab/
 
-# Möte Grupp SAPP - Torsdag 5 februari
+# Mötesprotokoll - Torsdag 5 februari
 
 - Scope på leveransen
 - User Stories
@@ -30,7 +30,7 @@ Fake user
 chat funktion inom ett Event - viktig
 
 
-# Möte Grupp SAPP - Torsdag 22 januari
+# Mötesprotokoll - Torsdag 22 januari
 
 Syfte: Återkoppling efter föreläsning på onsdag
 
