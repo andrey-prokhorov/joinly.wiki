@@ -4,6 +4,7 @@
 * diskutera hur chat ska byggas
 * försöka undvika merge konflikter
 * diskuterar löpande dokumentation - speciellt för säkerhet
+* underlag för säkerhet: IMY beslut ang SportAdmin 260126 . i pdf rapporten finns detaljerna, https://www.imy.se/tillsyner/sportadmin-i-skandinavien-ab/
 
 # Möte Grupp SAPP - Torsdag 5 februari
 
