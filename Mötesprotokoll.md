@@ -3,7 +3,7 @@
 * diskuterar superadmin
 * diskutera hur chat ska byggas
 * försöka undvika merge konflikter
-* diskuterar löpande dokumentation - speciellt för säkerhet
+* diskuterar löpande dokumentation - speciellt för [säkerhet](https://github.com/andrey-prokhorov/joinly/wiki/S%C3%A4kerhet-i-projektet)
 * underlag för säkerhet: IMY beslut ang SportAdmin 260126 . I pdf rapporten finns detaljerna, https://www.imy.se/tillsyner/sportadmin-i-skandinavien-ab/
 
 # Mötesprotokoll - Torsdag 5 februari
