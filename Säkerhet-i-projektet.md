@@ -17,4 +17,4 @@
 ### PLAN
 
 - loggning (hitta avvikande beteende, exception)
-- tips om att installera 112 inför events
+- tips om att installera "Sos Alarm 112" inför events
