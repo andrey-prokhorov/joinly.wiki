@@ -1,3 +1,10 @@
+# Möte Grupp SAPP - Tisdag 10 februari
+
+* diskuterar superadmin
+* diskutera hur chat ska byggas
+* försöka undvika merge konflikter
+* diskuterar löpande dokumentation - speciellt för säkerhet
+
 # Möte Grupp SAPP - Torsdag 22 januari
 
 Syfte: Återkoppling efter föreläsning på onsdag
