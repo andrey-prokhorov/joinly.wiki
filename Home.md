@@ -33,7 +33,8 @@ Genom projektet ska ni träna er på att:
 * formulera funktionella krav som beteenden och scenarier (BDD)
 * bygga och använda automatiserade CI-pipelines
 * integrera säkerhet, identitet och integritet i utvecklingsflödet
-* Projektet syftar till att utveckla både teknisk förståelse och förmåga att arbeta strukturerat och reflekterande i ett modernt utvecklingsteam.
+
+Projektet syftar till att utveckla både teknisk förståelse och förmåga att arbeta strukturerat och reflekterande i ett modernt utvecklingsteam.
 
 ## Vad ska ni leverera?
 * Gruppens leverans
@@ -55,7 +56,8 @@ Applikationen ska möjliggöra att användare:
 * ingår i mindre, avgränsade grupper (”circles”)
 * delar innehåll eller meddelanden inom sin grupp
 * har tydliga gränser för åtkomst, behörighet och synlighet
-* Projektidén fungerar som en ram, inte som ett färdigt kravdokument.
+
+Projektidén fungerar som en ram, inte som ett färdigt kravdokument.
 
 Ni förväntas själva:
 
