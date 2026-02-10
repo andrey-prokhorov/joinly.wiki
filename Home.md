@@ -1,10 +1,15 @@
-Beskrivning av uppgift
+# Joinly
 
-[Länk](https://dsoht25d-hak.lms.nodehill.se/article/projektuppgift-devsevops-kultur-processer-och-automation)
+**Joinly** är en inlämningsuppgift inom kursen "[DevSecOps med säkerhetsinriktning](https://www.nbi-handelsakademin.se/utbildningar/it-tech/devsecops-med-sakerhetsinriktning/)" på NBI-Handelsakademin. Beskrivning av uppgift finns på [denna sida](https://dsoht25d-hak.lms.nodehill.se/article/projektuppgift-devsevops-kultur-processer-och-automation) för HT25.
 
-# Kontinuerlig utveckling och integration (CI) av en social applikation
+* frontend: https://joinly-frontend-production.up.railway.app/
+* backend: https://joinly-backend-production.up.railway.app/swagger
 
-## Inledning
+
+# Beskrivning av uppgift
+
+
+### Kontinuerlig utveckling och integration (CI) av en social applikation
 I denna projektuppgift ska ni i grupp planera, utveckla, integrera och lansera en social webbapplikation med fokus på kontinuerlig utveckling, automation och säker drift i molnmiljö. Projektet genomförs parallellt med kursens undervisningsmoment och utgör kursens examinerande del.
 
 Arbetet ska genomföras med ett DevSecOps-orienterat arbetssätt, där utveckling, testning och säkerhet ses som en sammanhängande helhet snarare än separata faser.
