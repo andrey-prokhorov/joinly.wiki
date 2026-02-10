@@ -12,3 +12,9 @@
 - Roller ?
 - Enhetstester och  end-to-end-testning körs på varje PR 
 - npm audit på varje PR
+
+
+### PLAN
+
+- loggning (hitta avvikande beteende, exception)
+- tips om att installera 112 inför events
