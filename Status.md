@@ -22,11 +22,11 @@ Projektuppgiften är utformad för att ge er praktisk erfarenhet av dessa princi
 ## Varför ska ni utföra detta arbete?
 Genom projektet ska ni träna er på att:
 
-* * planera och strukturera krav för kontinuerlig utveckling
+* ✅ planera och strukturera krav för kontinuerlig utveckling
 * ❌ bryta ned funktionalitet genom feature slicing och user flows
 * ❌ formulera funktionella krav som beteenden och scenarier (BDD)
-* * bygga och använda automatiserade CI-pipelines
-* * integrera säkerhet, identitet och integritet i utvecklingsflödet
+* ✅ bygga och använda automatiserade CI-pipelines
+* ✅ integrera säkerhet, identitet och integritet i utvecklingsflödet
 
 Projektet syftar till att utveckla både teknisk förståelse och förmåga att arbeta strukturerat och reflekterande i ett modernt utvecklingsteam.
 
