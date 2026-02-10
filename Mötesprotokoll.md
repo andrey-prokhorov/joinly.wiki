@@ -60,3 +60,12 @@ Hur ska vi prioritera teknik med tanke på bygga snabbt jämfört med att bygga 
 Vad använder vi för teknik? Node.js och React. Vi bygger i TypeScript
 
 Sätter vi upp sprintar? Behöver vi det? Hjälper det oss? troligen inte. Utgångspunkten är att vi alla jobbar på så fort vi kan med de stories som vi har flaggat som g-betyg.
+
+---
+
+# Mötesprotokoll 27 januari, Sara och Patrik
+
+User Stories
+Vid mötet gick vi igenom lista med förslag på User Stories som Andrey tagit fram tidigare. Vi satte upp struktur i Github Projects för att hantera Epics, User Stories och tasks. Vi skapade också upp User Stories baserat på förslagen och grupperade dem i Epics.
+Vi diskuterade lite kort kring hur en User Story bör se ut och vad den skall täcka:
+Hur ska vi tänka med format på User Stories och tasks. Vad beskriver en user story? När kommer teknikval och specifika utvecklingsrelaterade termer in i kravspecen.
