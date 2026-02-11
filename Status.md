@@ -48,9 +48,9 @@ Projektet syftar till att utveckla både teknisk förståelse och förmåga att 
 * Automatiserad CI-pipeline
 * Dokumentation / script och kodstrukturer som beskriver och reflekterar arkitektur, flöden och tekniska val
 
-Svar:
-* Källkod i ett git-repository: [Joinly-repo](https://github.com/andrey-prokhorov/joinly) med automatiserad CI-pipeline
-* Dokumentation: README i repot, en sida för [Arkitektur](https://github.com/andrey-prokhorov/joinly/wiki/Arkitektur) och [Säkerhet](https://github.com/andrey-prokhorov/joinly/wiki/S%C3%A4kerhet-i-projektet).
+> Svar:
+> * Källkod i ett git-repository: [Joinly-repo](https://github.com/andrey-prokhorov/joinly) med automatiserad CI-pipeline
+> * Dokumentation: README i repot, en sida för [Arkitektur](https://github.com/andrey-prokhorov/joinly/wiki/Arkitektur) och [Säkerhet](https://github.com/andrey-prokhorov/joinly/wiki/S%C3%A4kerhet-i-projektet).
 
 ## Individens ansvar
 Varje gruppmedlem ska vara aktiv och produktiv i projektet samt kunna redogöra för projektets tekniska och metodiska delar.
