@@ -74,7 +74,7 @@ Ni förväntas själva:
 * identifiera relevanta funktioner
 * prioritera vilka features som utvecklas
 * beskriva funktionalitet genom user flows och BDD-scenarier
-* dela upp produktionen i feature slices - inte i **teknologier **eller **systemdelar**.
+* dela upp produktionen i feature slices - inte i **teknologier** eller **systemdelar**.
 * Hur ska ni lösa uppgiften?
 * Ni ska lösa uppgiften genom att arbeta kontinuerligt och iterativt enligt de metoder och tekniker som behandlas i kursen.
 
