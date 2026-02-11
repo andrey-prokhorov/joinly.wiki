@@ -13,9 +13,21 @@ I praktiken ska alla moment representeras i kod som automatiseras som kontinuerl
 Moderna webbaserade och sociala applikationer utvecklas i miljöer där kraven på förändringstakt, stabilitet och säkerhet är höga. För att möta dessa krav används idag arbetssätt där:
 
 * ✅ funktionalitet utvecklas och integreras löpande
+> Det finns automatiserad CI-pipeline som körs med Github Actions
+
 * ✅ testning och kvalitetssäkring automatiseras
+> Svar: testning i backend: newman, frontend: vite
+> kvalitetssäkring: PR review av teamet och reviw från Github copilot.
+>
+> **TODO**:
+> - playwrite
+> - kanske sonarcloud för kodkvalite?
+
 * ✅ driftsättning sker kontinuerligt och reproducerbart
+> Svar: [Railway](https://railway.com/) för deploy
+
 * ✅ säkerhet och integritet hanteras tidigt i processen
+> Svar: npm audit både backend & frontend, se [egen sida för säkerhet](https://github.com/andrey-prokhorov/joinly/wiki/S%C3%A4kerhet-i-projektet)
 
 Projektuppgiften är utformad för att ge er praktisk erfarenhet av dessa principer, med särskilt fokus på CI och säker systemutveckling.
 
@@ -35,6 +47,10 @@ Projektet syftar till att utveckla både teknisk förståelse och förmåga att 
 * Källkod i ett git-repository
 * Automatiserad CI-pipeline
 * Dokumentation / script och kodstrukturer som beskriver och reflekterar arkitektur, flöden och tekniska val
+
+Svar:
+* Källkod i ett git-repository: [Joinly-repo](https://github.com/andrey-prokhorov/joinly) med automatiserad CI-pipeline
+* Dokumentation: README i repot, en sida för [Arkitektur](https://github.com/andrey-prokhorov/joinly/wiki/Arkitektur) och [Säkerhet](https://github.com/andrey-prokhorov/joinly/wiki/S%C3%A4kerhet-i-projektet).
 
 ## Individens ansvar
 Varje gruppmedlem ska vara aktiv och produktiv i projektet samt kunna redogöra för projektets tekniska och metodiska delar.
