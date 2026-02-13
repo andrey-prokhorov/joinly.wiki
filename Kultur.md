@@ -1,0 +1,2 @@
+- Man behöver inte vänta på godkännande av PR utan okej att merga om man känner för det.
+- Det är också okej att vänta på feedback om man vill ha det.
