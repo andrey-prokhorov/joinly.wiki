@@ -1,4 +1,3 @@
-- För att merga ändringar till main behöver man skapa en PR
-- Man behöver inte vänta på godkännande av PR utan okej att merga om man känner för det.
+- För att merga ändringar till main behöver man skapa en PR. Man skriver i chatten att en PR är redo för review.
+- Man behöver dock inte vänta på godkännande av PR utan okej att merga om man känner för det. Eventuella kommentarer kan lösas i nästa PR.
 - Det är också okej att vänta på feedback om man vill ha det.
-- Man skriver i chatten att en PR är redo för review.
