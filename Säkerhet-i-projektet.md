@@ -17,10 +17,11 @@ Beskrivning av grundläggande skydd av data, identitet och åtkomst:
 - npm audit på varje PR
 
 
+### Fysisk säkerhet
 
-
+- Bara registrerade användare ser events
+- Uppmaning att installera "Sos Alarm 112" inför events
 
 ### PLAN
 
 - loggning (hitta avvikande beteende, exception)
-- tips om att installera "Sos Alarm 112" inför events
