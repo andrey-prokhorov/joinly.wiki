@@ -1,6 +1,8 @@
 PLAN
 
-1. Beskrivning av projektet (ide) -> Partik
-2. Demo av siten -> Andrey
-3. Säkerhet i projektet (DevSecOps) -> Pål
-4. Samarbetare (Agilt utveckling, US, dashboard) -> Sara
+Tid: ca 20 min
+
+1. Applikationens funktionalitet -> **Partik**
+2. Demo av siten -> **Andrey**
+3. Arkitektur och teknikval + CI-lösningar + Säkerhet i projektet (DevSecOps) -> **Pål**
+4. Agilt utveckling, US, dashboard + användning av AI-stöd -> **Sara**
