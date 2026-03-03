@@ -1,27 +1,128 @@
 # Säkerhet i projektet
 
-Beskrivning av grundläggande skydd av data, identitet och åtkomst:
+Beskrivning av grundläggande skydd av data, identitet och åtkomst i Joinly.
 
-### Backend
-- Alla skyddade endpoints kräver en `Authorization`-header med JWT-token.
-- Brute-force skydd: inloggningsförsök tar lika tid för användaren som finns & ej finns i db
-- Rate limiter per email-adress vid Login (skyddar mot distribuerade attacker)
-- Max längd på lösenord - skydd mot DoS (resursförbrukning). Hashning (bcrypt/argon2/scrypt) är medvetet dyr. Om en angripare skickar extremt långa lösenord (t.ex. flera MB) servern måste läsa/parsa hela strängen.
-- Användare har olika roller som ger tillgång till olika delar av information. (**TODO: Mer info**)
-- Alla endpoints testas med newman på varje PR
-- npm audit på varje PR
+---
 
-### Frontend
-- Roller? **TODO**
-- Enhetstester och  end-to-end-testning körs på varje PR 
-- npm audit på varje PR
+## Backend
 
+### Autentisering (JWT)
 
-### Fysisk säkerhet
+- Alla skyddade endpoints kräver `Authorization: Bearer <token>` i headern
+- Tokens signeras med en hemlig nyckel (`JWT_SECRET`) som **måste** bytas från default i produktion - servern vägrar starta annars
+- Token har begränsad livslängd (default 24h, konfigureras via miljövariabel `JWT_EXPIRES_IN`)
 
-- Bara registrerade användare ser events
-- Uppmaning att installera "Sos Alarm 112" inför events
+### Token Blacklist (Logout)
 
-### PLAN
+JWT-tokens är stateless - servern kan normalt inte invalidera dem. För att möjliggöra riktig utloggning använder vi en **token blacklist**:
 
-- loggning (hitta avvikande beteende, exception)
+1. Vid logout sparas token i `token_blacklist`-tabellen med utgångstid
+2. Auth-middleware kontrollerar blacklist **innan** JWT verifieras
+3. Utgångna tokens rensas automatiskt vid serverstart
+
+### Timing Attack Prevention
+
+Login-endpointen kör alltid `bcrypt.compare()`, även om användaren inte finns i databasen. Detta förhindrar att en angripare kan mäta svarstiden för att avgöra om en e-postadress är registrerad.
+
+### Rate Limiting
+
+Auth-endpoints skyddas mot brute-force:
+
+| Endpoint | Gräns per IP | Gräns per email | Fönster |
+|----------|-------------|-----------------|---------|
+| `/api/auth/register` | 5 req | - | 15 min |
+| `/api/auth/login` | 10 req | 5 req | 15 min |
+
+Login har dubbel rate limiting (IP + email) för att skydda mot distribuerade attacker.
+
+Maximal lösenordslängd (128 tecken) förhindrar DoS via extremt långa lösenord som belastar bcrypt-hashning.
+
+### ACL - Rollbaserad åtkomstkontroll
+
+Behörigheter styrs via en `acl`-tabell i databasen med 24 regler. Varje request matchas mot dessa regler.
+
+**Flöde vid varje request:**
+
+1. JWT extraheras (om den finns) - sätter `req.user`
+2. ACL-middleware matchar metod + route + roll mot reglerna
+3. Om `fieldMatchingUserId` finns i regeln - verifiera att användaren äger resursen
+4. Ingen matchande regel = **403 Forbidden** (secure by default)
+
+**Roller:**
+
+| Roll | Betydelse | Exempel |
+|------|-----------|---------|
+| `*` | Alla, även ej inloggade | register, login, health |
+| `user,admin` | Kräver inloggning | events, registreringar, chat |
+| `user` + ägarskapskontroll | Bara ägaren | redigera/ta bort egna events |
+| `admin` | Bara admin | redigera/ta bort alla events, hantera ACL |
+
+### SQL Injection-skydd
+
+API:et skyddas med **defense in depth** - tre oberoende lager:
+
+**Lager 1: Input-validering** - Validators blockerar SQL-tecken i känsliga fält (email) och validerar format/längd.
+
+**Lager 2: Prepared statements** - Alla databasfrågor använder parameteriserade queries via better-sqlite3. Användarinput tolkas aldrig som SQL-kod.
+
+```typescript
+// Prepared statement - SQL och data hanteras separat
+db.prepare("SELECT * FROM users WHERE email = ?").get(email)
+```
+
+**Lager 3: UUID-validering och route-whitelist** - ID-parametrar valideras som UUID-format. ACL-middleware matchar bara definierade routes.
+
+**Testverifiering:** 11 automatiserade Newman-tester verifierar SQL injection-skyddet mot login, filter, register, event-skapande och ID-parametrar. Alla attacker blockeras och databasen förblir intakt.
+
+### Produktionskrav
+
+| Krav | Varför |
+|------|--------|
+| `JWT_SECRET` bytt från default | Servern vägrar starta med default-värdet |
+| `ACL_ENABLED=true` | Utan ACL kan alla nå alla endpoints |
+| `RATE_LIMIT_ENABLED=true` | Utan rate limiting är brute-force möjlig |
+| `NODE_ENV=production` | Styr seed-data, felmeddelanden m.m. |
+
+---
+
+## Frontend
+
+- Global 401-hantering: automatisk redirect till login vid utgången eller ogiltig token (`api.ts`)
+- 403-hantering: komponenter visar felmeddelande vid nekad åtkomst
+- Route-skydd: `/events` och `/my-events` kräver inloggning via `beforeLoad`-check, annars redirect till `/login`
+- JWT-token sparas i localStorage och skickas automatiskt i `Authorization`-headern
+- End-to-end-tester (Playwright) körs vid varje PR - 3 testfiler (startsida, eventlista, eventdetaljer)
+- `npm audit` körs vid varje PR (blockerar vid HIGH/CRITICAL)
+
+---
+
+## Fysisk säkerhet
+
+- Bara registrerade och inloggade användare ser events och deltagare
+- Motivering: vi vill inte att okända personer dyker upp på fysiska träffar
+
+---
+
+## CI/CD-pipeline (säkerhetsrelaterat)
+
+- `npm audit` körs automatiskt vid varje PR - blockerar merge vid HIGH/CRITICAL sårbarheter
+- Lint (Biome) körs vid varje API-PR (backend)
+- Newman API-tester (inkl. SQL injection och ACL-tester) körs vid varje PR
+- Branch protection på main - kräver godkänd PR-review
+
+---
+
+## Testning (säkerhetsrelaterat)
+
+| Testtyp | Antal | Vad testas |
+|---------|-------|------------|
+| SQL injection (Newman) | 11 tester, 40 assertions | Alla attackvektorer mot alla input-fält |
+| ACL-säkerhet (Newman) | 4 tester, 12 assertions | Rollbaserad åtkomst + ägarskapskontroll |
+| Auth-flöde (Newman) | Ingår i övriga samlingar | Login, register, logout, token-hantering |
+| Totalt Newman | 104 requests, 208 assertions | 8 testsamlingar |
+
+---
+
+## Detaljerad dokumentation
+
+Se `api/docs/security.md` i repot för fullständig teknisk dokumentation med alla 24 ACL-regler, kodexempel och testresultat.
