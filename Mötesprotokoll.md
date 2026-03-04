@@ -28,8 +28,16 @@ Fake user
 - namn
 - chat funktion inom ett Event - viktig
 
+# Mötesprotokoll - Torsdag 29 januari
 
-# Mötesprotokoll 27e januari 15.00 - hela teamet
+Vi diskuterar fördelar med 'issues' och prioriteringar. 
+Pratar om pros/cons med arbetssätt och vilka saker vi ska beskriva som scenarier och vilka vi skippar. 
+Kommer fram till att det kan begränsa oss framåt men att det är helt ok att göra själv. Kan underlätta vid testning. 
+Vi pratar om att arbete sker vardagar, inte helg.
+Bara att höra av sig till gruppen om det är något. 
+
+
+# Mötesprotokoll - Tisdag 27 januari
 
 Vi pratar om lite olika saker som berör allt från hur applikationen skall fungera till hur vi ska forma vår arbetsprocess.
 
@@ -48,9 +56,6 @@ Hur ska vi prioritera teknik med tanke på bygga snabbt jämfört med att bygga 
 Vad använder vi för teknik? Node.js och React. Vi bygger i TypeScript
 
 Sätter vi upp sprintar? Behöver vi det? Hjälper det oss? troligen inte. Utgångspunkten är att vi alla jobbar på så fort vi kan med de stories som vi har flaggat som g-betyg.
-
-
-# Mötesprotokoll 27 januari, Sara och Patrik
 
 User Stories
 Vid mötet gick vi igenom lista med förslag på User Stories som Andrey tagit fram tidigare. Vi satte upp struktur i Github Projects för att hantera Epics, User Stories och tasks. Vi skapade också upp User Stories baserat på förslagen och grupperade dem i Epics.
