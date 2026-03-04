@@ -76,7 +76,7 @@ Vi pratar om lite olika saker som berör allt från hur applikationen skall fung
 
 Event är ett koncept som kommer vara centralt inom applikationen. Event kan vara återkommande eller enstaka tillfälle.
 
-Hur jobbar vi med prio av vad vi ska göra? hur markerar vi upp prioriteringar kontra andra typer av kategorisering hur vi ska göra?
+* Hur jobbar vi med prio av vad vi ska göra? hur markerar vi upp prioriteringar kontra andra typer av kategorisering hur vi ska göra?
 
 Vi skapar en kategori som heter G-Betyg som vi använder för att flagga upp det som anser är krav för att nå godkänt-nivå på projektet.
 
@@ -86,12 +86,12 @@ Vi går igenom de User Stories som vi har skapat och markerar vilka som är G-Be
 
 Hur ska vi prioritera teknik med tanke på bygga snabbt jämfört med att bygga för att det skall kunna deployas framåt. Exempel: deployad databas eller börja småskaligt med t.ex SQLite. Vi landar i att börja enkelt tekniskt för att få en fungerande PROC av vad vi vill åstadkomma. Dock förbered med abstraktion av databaskoppling så att steget över inte blir för stort.
 
-Vad använder vi för teknik? Node.js och React. Vi bygger i TypeScript
+* Vad använder vi för teknik? Node.js och React. Vi bygger i TypeScript
 
-Sätter vi upp sprintar? Behöver vi det? Hjälper det oss? troligen inte. Utgångspunkten är att vi alla jobbar på så fort vi kan med de stories som vi har flaggat som g-betyg.
+* Sätter vi upp sprintar? Behöver vi det? Hjälper det oss? troligen inte. Utgångspunkten är att vi alla jobbar på så fort vi kan med de stories som vi har flaggat som g-betyg.
 
 User Stories
-Vid mötet gick vi igenom lista med förslag på User Stories som Andrey tagit fram tidigare. Vi satte upp struktur i Github Projects för att hantera Epics, User Stories och tasks. Vi skapade också upp User Stories baserat på förslagen och grupperade dem i Epics.
+* Vid mötet gick vi igenom lista med förslag på User Stories som Andrey tagit fram tidigare. Vi satte upp struktur i Github Projects för att hantera Epics, User Stories och tasks. Vi skapade också upp User Stories baserat på förslagen och grupperade dem i Epics.
 Vi diskuterade lite kort kring hur en User Story bör se ut och vad den skall täcka:
 Hur ska vi tänka med format på User Stories och tasks. Vad beskriver en user story? När kommer teknikval och specifika utvecklingsrelaterade termer in i kravspecen.
 
@@ -102,11 +102,11 @@ Syfte: Återkoppling efter föreläsning på onsdag
 
 På mötet så pratade vi om vad som sagts angående projektet på onsdagens föreläsning samt efterföljande kort möte med Benjamin.
 
-Huvudfokuset i mötet blev därefter val av verktyg för kravhantering och skapandet av user stories och hur de sedan kopplas till användbara taskt för utveckling. Vi pratade också en del om teknikval för utveckling av applikationen och vi kom fram till (vilket vi hade pratat snabbt om även innan mötet) att vi bygger Backend/API i node.js och att vi bygger frontend i React. Vi landade i de teknikvalen då samtliga i projekt-gruppen antingen är hyffsat bekanta med teknikerna eller är sugna på att sätta sig mer in i dessa.
+* Huvudfokuset i mötet blev därefter val av verktyg för kravhantering och skapandet av user stories och hur de sedan kopplas till användbara taskt för utveckling. Vi pratade också en del om teknikval för utveckling av applikationen och vi kom fram till (vilket vi hade pratat snabbt om även innan mötet) att vi bygger Backend/API i node.js och att vi bygger frontend i React. Vi landade i de teknikvalen då samtliga i projekt-gruppen antingen är hyffsat bekanta med teknikerna eller är sugna på att sätta sig mer in i dessa.
 
-VI gick också över i att prata lite om hur vi ska tänka kring scopet på applikationen. Vad är möjligt att bygga med tanke på den ganska begränsade tiden vi har att använda och även hur detta ska påverka kravarbetet. Ska vi krava endast det som är rimligt att bygga eller kan scopet för kraven vara större men med den vetskapen att det inte kommer att hinna implementeras
+* VI gick också över i att prata lite om hur vi ska tänka kring scopet på applikationen. Vad är möjligt att bygga med tanke på den ganska begränsade tiden vi har att använda och även hur detta ska påverka kravarbetet. Ska vi krava endast det som är rimligt att bygga eller kan scopet för kraven vara större men med den vetskapen att det inte kommer att hinna implementeras
 
-Vi pratade om teknikval som node, react, material UI och repot skapas. Bestämmer oss för GH Projects.
+* Vi pratade om teknikval som node, react, material UI och repot skapas. Bestämmer oss för GH Projects.
 
 # Mötesprotokoll - Tisdag 20 januari
 
