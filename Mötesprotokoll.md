@@ -1,3 +1,17 @@
+# Mötesprotokoll - Tisdag 3 mars
+Genomgång inför redovisning
+
+# Mötesprotokoll - Torsdag 26 februari
+
+Diskuterar bland annat: 
+* Seed funktionen av DB vid start
+* Test av backend -> DB
+* SQL injection och sanatize på endpoints
+* 'Kan inte anmäla user'
+* 'Alla kan skriva och läsa i en grupp'
+* CI tester API
+
+
 # Mötesprotokoll - Torsdag 19 februari
 
 
