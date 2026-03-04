@@ -26,11 +26,8 @@ Fake user
 - Eventet har en tid: start och stop
 - Event definitionen
 - namn
+- chat funktion inom ett Event - viktig
 
-chat funktion inom ett Event - viktig
-
-
----
 
 # Mötesprotokoll 27e januari 15.00 - hela teamet
 
@@ -52,7 +49,6 @@ Vad använder vi för teknik? Node.js och React. Vi bygger i TypeScript
 
 Sätter vi upp sprintar? Behöver vi det? Hjälper det oss? troligen inte. Utgångspunkten är att vi alla jobbar på så fort vi kan med de stories som vi har flaggat som g-betyg.
 
----
 
 # Mötesprotokoll 27 januari, Sara och Patrik
 
@@ -72,4 +68,10 @@ Huvudfokuset i mötet blev därefter val av verktyg för kravhantering och skapa
 
 VI gick också över i att prata lite om hur vi ska tänka kring scopet på applikationen. Vad är möjligt att bygga med tanke på den ganska begränsade tiden vi har att använda och även hur detta ska påverka kravarbetet. Ska vi krava endast det som är rimligt att bygga eller kan scopet för kraven vara större men med den vetskapen att det inte kommer att hinna implementeras
 
----
+Vi pratade om teknikval som node, react, material UI och repot skapas. Bestämmer oss för GH Projects.
+
+# Mötesprotokoll - Tisdag 20 januari
+
+Vi pratar om frågor kring vad vi som team behöver och vårt ansvar inom teamet. 
+Diskuterar Scrum, Trello GH Projects
+Vår deadline, stressfaktorer, MVP delar.
