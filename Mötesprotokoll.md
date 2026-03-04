@@ -47,15 +47,15 @@ Diskuterar:
 * Co pilot i repot
 
 Databas
-* Seed data
-* Fake user
+Seed data - Fake user
 
 * Events i DB - registrera events
 * Swagger för node -  lista API points
 * Eventet har en tid: start och stop
 * Event definitionen
 * Namn
-* Chat funktion inom ett Event - viktig
+
+Chat funktion inom ett Event - viktig
 
 # Mötesprotokoll - Torsdag 29 januari
 
