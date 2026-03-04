@@ -45,17 +45,17 @@ Diskuterar:
 * Vem gör vad
 * MUI
 * Co pilot i repot
-—
-Databas
-- Seed data
-- Fake user
 
-- Events i DB - registrera events
-- Swagger för node -  lista API points
-- Eventet har en tid: start och stop
-- Event definitionen
-- Namn
-- Chat funktion inom ett Event - viktig
+Databas
+* Seed data
+* Fake user
+
+* Events i DB - registrera events
+* Swagger för node -  lista API points
+* Eventet har en tid: start och stop
+* Event definitionen
+* Namn
+* Chat funktion inom ett Event - viktig
 
 # Mötesprotokoll - Torsdag 29 januari
 
@@ -110,6 +110,6 @@ Vi pratade om teknikval som node, react, material UI och repot skapas. Bestämme
 
 # Mötesprotokoll - Tisdag 20 januari
 
-Vi pratar om frågor kring vad vi som team behöver och vårt ansvar inom teamet. 
-Diskuterar Scrum, Trello GH Projects
-Vår deadline, stressfaktorer, MVP delar.
+* Vi pratar om frågor kring vad vi som team behöver och vårt ansvar inom teamet. 
+* Diskuterar Scrum, Trello GH Projects
+* Vår deadline, stressfaktorer, MVP delar.
