@@ -1,3 +1,23 @@
+# Mötesprotokoll - Torsdag 19 februari
+
+
+* Redovisning: datum/tid, inlämning och muntligt? 
+* Krav för uppgiften
+* Tester frontend
+* env hantering
+
+—
+
+Pratar redovisning, projektet, vad har vi missat mm.
+Vilken nivå ska vi ha.
+Demo av chat funktionen.
+
+Vi pratar kring API’et - express och REST
+
+BDD / beteendebeskrivningar – scenarier som grund för utveckling och test
+
+SQL injection, OWASP top 10?
+
 # Mötesprotokoll - Tisdag 10 februari
 
 * diskuterar superadmin
@@ -25,15 +45,19 @@ Fake user
 - Swagger för node -  lista API points
 - Eventet har en tid: start och stop
 - Event definitionen
-- namn
-- chat funktion inom ett Event - viktig
+- Namn
+- Chat funktion inom ett Event - viktig
 
 # Mötesprotokoll - Torsdag 29 januari
 
 Vi diskuterar fördelar med 'issues' och prioriteringar. 
+
 Pratar om pros/cons med arbetssätt och vilka saker vi ska beskriva som scenarier och vilka vi skippar. 
+
 Kommer fram till att det kan begränsa oss framåt men att det är helt ok att göra själv. Kan underlätta vid testning. 
+
 Vi pratar om att arbete sker vardagar, inte helg.
+
 Bara att höra av sig till gruppen om det är något. 
 
 
