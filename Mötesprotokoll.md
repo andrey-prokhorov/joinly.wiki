@@ -6,8 +6,6 @@
 * Tester frontend
 * env hantering
 
-—
-
 Pratar redovisning, projektet, vad har vi missat mm.
 Vilken nivå ska vi ha.
 Demo av chat funktionen.
@@ -16,7 +14,7 @@ Vi pratar kring API’et - express och REST
 
 BDD / beteendebeskrivningar – scenarier som grund för utveckling och test
 
-SQL injection, OWASP top 10?
+SQL injection, OWASP top 10
 
 # Mötesprotokoll - Tisdag 10 februari
 
