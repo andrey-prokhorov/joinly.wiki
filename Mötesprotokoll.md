@@ -20,9 +20,8 @@ Diskuterar bland annat:
 * Tester frontend
 * env hantering
 
-Pratar redovisning, projektet, vad har vi missat mm.
-Vilken nivå ska vi ha.
-Demo av chat funktionen.
+Pratar redovisning, projektet, vad har vi missat mm. Vilken nivå ska vi ha.
+- Demo av chat funktionen.
 
 Vi pratar kring API’et - express och REST
 
@@ -31,27 +30,25 @@ BDD / beteendebeskrivningar – scenarier som grund för utveckling och test
 SQL injection, OWASP top 10
 
 # Mötesprotokoll - Tisdag 10 februari
-
-* diskuterar superadmin
-* diskutera hur chat ska byggas
+Diskuterar:
+* superadmin
+* hur chat ska byggas
 * försöka undvika merge konflikter
-* diskuterar löpande dokumentation - speciellt för [säkerhet](https://github.com/andrey-prokhorov/joinly/wiki/S%C3%A4kerhet-i-projektet)
+* löpande dokumentation - speciellt för [säkerhet](https://github.com/andrey-prokhorov/joinly/wiki/S%C3%A4kerhet-i-projektet)
 * underlag för säkerhet: IMY beslut ang SportAdmin 260126 . I pdf rapporten finns detaljerna, https://www.imy.se/tillsyner/sportadmin-i-skandinavien-ab/
 
 # Mötesprotokoll - Torsdag 5 februari
 
-- Scope på leveransen
-- User Stories
-- Prioritering
-- Vem gör vad
-
-Pratar om:
-MUI
-Co pilot i repot
+* Scope på leveransen
+* User Stories
+* Prioritering
+* Vem gör vad
+* MUI
+* Co pilot i repot
 —
 Databas
-Seed data
-Fake user
+- Seed data
+- Fake user
 
 - Events i DB - registrera events
 - Swagger för node -  lista API points
