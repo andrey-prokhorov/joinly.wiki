@@ -111,5 +111,5 @@ På mötet så pratade vi om vad som sagts angående projektet på onsdagens fö
 # Mötesprotokoll - Tisdag 20 januari
 
 * Vi pratar om frågor kring vad vi som team behöver och vårt ansvar inom teamet. 
-* Diskuterar Scrum, Trello GH Projects
-* Vår deadline, stressfaktorer, MVP delar.
+* Diskuterar för- och nackdelar med Scrum, Trello, GH Projects mfl.
+* Vår deadline, stressfaktorer, MVP delar osv.
