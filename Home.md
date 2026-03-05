@@ -1,6 +1,6 @@
 # Joinly
 
-**Joinly** är en inlämningsuppgift inom kursen "[DevSecOps med säkerhetsinriktning](https://www.nbi-handelsakademin.se/utbildningar/it-tech/devsecops-med-sakerhetsinriktning/)" på NBI-Handelsakademin. Beskrivning av uppgift finns på [denna sida](https://dsoht25d-hak.lms.nodehill.se/article/projektuppgift-devsevops-kultur-processer-och-automation) för HT25.
+**Joinly** är en inlämningsuppgift inom kursen "[DevSecOps med säkerhetsinriktning](https://www.nbi-handelsakademin.se/utbildningar/it-tech/devsecops-med-sakerhetsinriktning/)" på NBI-Handelsakademin. Beskrivning av uppgift finns på [denna sida](https://dsoht25d-hak.lms.nodehill.se/article/projektuppgift-devsevops-kultur-processer-och-automation) för HT 2026.
 
 * frontend: https://joinly-frontend-production.up.railway.app/
 * backend: https://joinly-backend-production.up.railway.app/swagger
