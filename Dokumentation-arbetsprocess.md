@@ -1,1 +1,1 @@
-Welcome to the joinly wiki!
+Se Mötesprotokoll för löpande process
