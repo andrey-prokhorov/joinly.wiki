@@ -74,6 +74,16 @@ db.prepare("SELECT * FROM users WHERE email = ?").get(email)
 
 **Testverifiering:** 11 automatiserade Newman-tester verifierar SQL injection-skyddet mot login, filter, register, event-skapande och ID-parametrar. Alla attacker blockeras och databasen förblir intakt.
 
+### Hantering av hemligheter
+
+- Alla secrets (JWT_SECRET, seed-lösenord) lagras som miljövariabler i `.env` lokalt och i **GitHub Secrets** i CI
+- `.env`-filer är gitignored och committas aldrig
+- `.env.example` finns som mall utan riktiga värden
+
+### Rate limiting i CI
+
+Rate limiting är avstängd i CI (`RATE_LIMIT_ENABLED=false`) eftersom Newman-testerna kör över 100 requests inom kort tid och annars skulle blockeras. I produktion ska rate limiting alltid vara aktiverad.
+
 ### Produktionskrav
 
 | Krav | Varför |
@@ -120,6 +130,23 @@ db.prepare("SELECT * FROM users WHERE email = ?").get(email)
 | ACL-säkerhet (Newman) | 4 tester, 12 assertions | Rollbaserad åtkomst + ägarskapskontroll |
 | Auth-flöde (Newman) | Ingår i övriga samlingar | Login, register, logout, token-hantering |
 | Totalt Newman | 104 requests, 208 assertions | 8 testsamlingar |
+
+---
+
+## Säkerhetsaudit och kända avgränsningar
+
+Vi genomförde en säkerhetsaudit av API:et (2026-03-04) där vi testade fem attackvektorer: JWT-förfalskning, ID-manipulation, ID-injection, brute-force av UUID och obehörig chattåtkomst. **Alla fem blockerades.**
+
+Det finns dock saker vi medvetet valt att inte åtgärda inom projektets ramar:
+
+| Avgränsning | Kommentar |
+|-------------|-----------|
+| Ingen DB-lookup per request efter JWT-verifiering | Bara `/auth/me` verifierar att användaren fortfarande finns. Acceptabelt eftersom det inte finns någon delete-user-endpoint, tokens har 24h expiry (alt vad som sätts i env) och blacklistas vid logout |
+| Ingen token rotation | I produktion hade vi implementerat refresh tokens och kortare expiry |
+| E-postadresser synliga för andra inloggade användare | Praktiskt under utveckling men i produktion hade vi visat enbart namn och dolt e-post bakom profilinställningar |
+| Seed-data med fiktivt creator_user_id | Dataintegritetsproblem i testdata, inte en säkerhetsbrist |
+
+Dessa är medvetna prioriteringar då vi har avgränsat utifrån att detta är en skoluppgift med begränsad tid. Att identifiera och dokumentera kända brister är i sig en del av ett DevSecOps-arbetssätt.
 
 ---
 

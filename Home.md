@@ -5,6 +5,50 @@
 * frontend: https://joinly-frontend-production.up.railway.app/
 * backend: https://joinly-backend-production.up.railway.app/swagger
 
+---
+
+## Vad vi byggde
+
+Joinly är en social webbapplikation för att hitta sällskap till aktiviteter som löpning, cykling och motorcykelturer. Användare kan skapa och anmäla sig till events, och chatta med andra deltagare inom ett event.
+
+### Hur vi mappade uppgiftskraven
+
+| Uppgiftskrav | Vår implementation |
+|---|---|
+| Skapa konto och logga in | JWT-baserad autentisering med register, login och logout |
+| Avgränsade grupper ("circles") | Events med registrering - varje event är en avgränsad grupp |
+| Dela meddelanden inom grupp | Chat inom events - bara registrerade deltagare kan skriva och läsa |
+| Åtkomst, behörighet, synlighet | ACL-middleware med 24 databasdrivna regler och ägarskapskontroll |
+| CI/CD-pipeline | GitHub Actions med 3 jobb: audit, lint+build, integrationstester |
+| Testning | Newman API-tester (104 req, 208 assertions) + Vitest unit-tester |
+| Säkerhet | JWT, bcrypt, rate limiting, Helmet, prepared statements, UUID-validering |
+
+### Teknikstack
+
+| Del | Teknologi |
+|-----|-----------|
+| Backend | Node.js 22 / Express 5 / TypeScript |
+| Databas | SQLite (better-sqlite3) |
+| Autentisering | JWT (jsonwebtoken + bcrypt) |
+| Frontend | Vite + React 19 + TypeScript |
+| UI-bibliotek | Material UI (MUI) |
+| Routing | TanStack Router (filbaserad) |
+| Linting | Biome (backend + frontend) |
+| Tester | Newman (API-integration + SQL injection), Vitest (unit) |
+| CI/CD | GitHub Actions |
+
+### Funktionalitet
+
+- **Registrering och inloggning** - Skapa konto, logga in/ut med JWT-tokens
+- **Events** - Skapa, visa, redigera och ta bort aktiviteter med kategori, stad och datum
+- **Eventanmälan** - Anmäl/avanmäl dig, skaparen auto-registreras
+- **Chat** - Registrerade deltagare kan chatta inom ett event
+- **Rollbaserad åtkomstkontroll** - ACL-middleware styr vad varje roll får göra
+- **Mina events** - Se events du är anmäld till och events du skapat
+- **Filtrering (backend)** - API-endpoint för att filtrera events på stad, kategori och datum (ej kopplad till frontend ännu)
+- **Fysisk säkerhet** - Alla endpoints kräver inloggning (utom register/login/health)
+
+---
 
 # Beskrivning av uppgift
 
@@ -53,7 +97,7 @@ Ni ska som grupp utveckla en social webbapplikation, vars detaljer förhandlas m
 Applikationen ska möjliggöra att användare:
 
 * skapar konto och loggar in
-* ingår i mindre, avgränsade grupper (”circles”)
+* ingår i mindre, avgränsade grupper ("circles")
 * delar innehåll eller meddelanden inom sin grupp
 * har tydliga gränser för åtkomst, behörighet och synlighet
 
