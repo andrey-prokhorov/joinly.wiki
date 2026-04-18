@@ -1,0 +1,144 @@
+# Statusuppdatering: Pino-loggning KLAR (2026-04-18)
+
+> Från: Pål  
+> Till: Andrey, Patrick, Sara  
+> Branch: `feature/pino-logging` (PR #93 uppe)
+
+---
+
+## Vad som är gjort: komplett lista
+
+Issue #1 (`feat(logging): implementera Pino-loggning i API`) är implementerad och testad.
+
+### Ny fil: `api/src/logger.ts`
+Central pino-instans som exporteras och används i hela API:et.
+- Dev: färgad, läsbar terminal-output via pino-pretty
+- Produktion: strukturerad JSON (redo för log-aggregatorer)
+- Konfigurerbar log-level via `LOG_LEVEL`-miljövariabel
+
+### Uppdaterad: `api/src/index.ts`
+- Lade till `pino-http` middleware som loggar alla HTTP-requests automatiskt
+- Tog bort den gamla handgjorda `requestLogger` (console.log)
+- Konfigurerat med säkerhets- och GDPR-principer (se nedan)
+
+### Uppdaterad: `api/src/routes/auth.ts`
+Explicit säkerhetsloggning på fyra punkter:
+- `login_failed` med `reason: "user_not_found"` (emailen finns inte)
+- `login_failed` med `reason: "invalid_password"` (fel lösenord)
+- `login_success` (lyckad inloggning med userId och roll)
+- `logout` (utloggning med userId)
+
+### Uppdaterad: `api/src/middleware/acl.ts`
+Explicit säkerhetsloggning när åtkomst nekas:
+- `acl_denied` med `reason: "unauthenticated"` (ingen token, 401)
+- `acl_denied` med `reason: "forbidden"` (inloggad men saknar behörighet, 403)
+
+---
+
+## Exempel på vad ni ser i terminalen
+
+**En lyckad inloggning + sidladdning ser ut så här:**
+```
+INFO: { event: "login_success", userId: "dc63302e-...", role: "user", ip: "::1" }
+INFO: request completed { req: { method: "POST", url: "/api/auth/login" }, res: { statusCode: 200 }, responseTime: 261 }
+INFO: request completed { req: { method: "GET", url: "/api/auth/me" }, res: { statusCode: 304 }, responseTime: 2 }
+```
+
+**En obehörig åtkomst:**
+```
+WARN: { event: "acl_denied", reason: "unauthenticated", path: "/api/events", method: "GET", ip: "::1" }
+INFO: request completed { req: { method: "GET", url: "/api/events" }, res: { statusCode: 401 }, responseTime: 5 }
+```
+
+**Fel lösenord:**
+```
+WARN: { event: "login_failed", reason: "invalid_password", userId: "dc63302e-...", ip: "::1" }
+INFO: request completed { req: { method: "POST", url: "/api/auth/login" }, res: { statusCode: 401 }, responseTime: 219 }
+```
+
+---
+
+## Loggningsprinciper vi följer
+
+**Loggas automatiskt per HTTP-request (pino-http):**
+```
+method, url, ip, statusCode, responseTime
+```
+
+**Loggas explicit vid säkerhetshändelser:**
+```
+event, reason, userId (om känd), path, method, ip
+```
+
+**Loggas ALDRIG:**
+- Lösenord
+- JWT-tokens (`Authorization`-header redactad)
+- Request body (redactad)
+- Cookies
+- E-postadresser (bara userId används)
+
+**Filtreras bort (brus):**
+- `/api/health` (körs konstant av CI/CD, inget säkerhetsvärde)
+- `OPTIONS`-requests (CORS preflight från webbläsaren)
+
+---
+
+## Varför detta är viktigt för kursen
+
+Denna implementation adresserar **STRIDE R1 (Repudiation)** från vår hotmodellering:
+
+> "En angripare kan utföra skadliga handlingar (misslyckade inloggningar, obehöriga åtkomstförsök) utan att lämna spår."
+
+Nu lämnar alla sådana försök spår i loggarna. Loggarna innehåller tillräcklig information för att utreda ett intrång men aldrig lösenord, tokens eller personuppgifter. Det innebär att även om loggarna hamnar i fel händer avslöjar de inte känslig data (**STRIDE I1, Information Disclosure**).
+
+I ett riktigt produktionssystem kan ett larmsystem nu trigga på mönster som:
+- Många `login_failed` från samma IP (brute force-attack)
+- Många `acl_denied` från samma userId (behörighetsprobning)
+
+---
+
+## Testat och verifierat
+
+Newman-testsviten kördes efter implementationen:
+
+| Samling | Requests | Assertions | Resultat |
+|---------|----------|------------|----------|
+| auth | 15 | 32 | ✅ |
+| events | 27 | 68 | ✅ |
+| registrations | 13 | 24 | ✅ |
+| acl | 8 | 12 | ✅ |
+| users | 1 | 1 | ✅ |
+| myevents | 13 | 29 | ✅ |
+| health | 1 | 2 | ✅ |
+| sql-injection | 14 | 39 | ✅ |
+| **Totalt** | **92** | **207** | **0 fel** |
+
+---
+
+## Vad ni behöver veta
+
+**Inget ni behöver ändra.** Loggningen är isolerad och era routes och components påverkas inte.
+
+Om ni vill logga något specifikt i era egna routes eller middleware, importera logger så här:
+```typescript
+import logger from "../logger.js"
+
+// Säkerhetshändelse (misslyckad, varning)
+logger.warn({ event: "something_failed", reason: "why", userId, ip: req.ip })
+
+// Normal händelse (lyckad)
+logger.info({ event: "something_happened", userId, ip: req.ip })
+```
+
+**Miljövariabler:**
+- `LOG_LEVEL` (valfri, default är `"info"`, sätt `"debug"` för mer verbose output)
+- `NODE_ENV=production` (stänger av pino-pretty, ger ren JSON)
+
+---
+
+## Koppling till kurskrav
+
+Från G/VG-checklistan i styrdokumentet:
+- [x] **Strukturerad loggning (Pino) finns i koden** ← klar
+- [x] **Säkerhetshändelser loggas** (login, ACL-avslag) ← klar
+- [x] **GDPR-hänsyn i loggning** (inga lösenord/tokens/emails) ← klar
