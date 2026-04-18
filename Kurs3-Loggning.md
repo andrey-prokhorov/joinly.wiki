@@ -1,7 +1,7 @@
 # Statusuppdatering: Pino-loggning KLAR (2026-04-18)
 
 > Från: Pål  
-> Till: Andrey, Patrick, Sara  
+> Till: Andrey, Patrik, Sara  
 > Branch: `feature/pino-logging` (PR #93 uppe)
 
 ---
