@@ -35,7 +35,7 @@ Explicit säkerhetsloggning när åtkomst nekas:
 
 ---
 
-## Exempel på vad ni ser i terminalen
+## Exempel från terminalen
 
 **En lyckad inloggning + sidladdning ser ut så här:**
 ```
