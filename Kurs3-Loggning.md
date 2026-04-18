@@ -115,11 +115,11 @@ Newman-testsviten kördes efter implementationen:
 
 ---
 
-## Vad ni behöver veta
+## Vad som behöver göras
 
-**Inget ni behöver ändra.** Loggningen är isolerad och era routes och components påverkas inte.
+**Inget behöver ändras.** Loggningen är isolerad och befintliga routes och components påverkas inte.
 
-Om ni vill logga något specifikt i era egna routes eller middleware, importera logger så här:
+Om vi vill logga något specifikt i andra routes eller middleware, importera logger så här:
 ```typescript
 import logger from "../logger.js"
 
