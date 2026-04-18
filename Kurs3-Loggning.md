@@ -132,7 +132,7 @@ logger.info({ event: "something_happened", userId, ip: req.ip })
 
 **Miljövariabler:**
 - `LOG_LEVEL` (valfri, default är `"info"`, sätt `"debug"` för mer verbose output)
-- `NODE_ENV=production` (stänger av pino-pretty, ger ren JSON)
+- `LOG_PRETTY=true` (aktiverar färgad terminal-output i dev, kräver pino-pretty i devDependencies, sätt aldrig i produktion)
 
 ---
 
