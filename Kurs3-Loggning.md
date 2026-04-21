@@ -1,8 +1,25 @@
-# Statusuppdatering: Pino-loggning KLAR (2026-04-18)
+# Pino-loggning i Joinly API
 
-> Från: Pål  
-> Till: Andrey, Patrik, Sara  
-> Branch: `feature/pino-logging` (PR #93 uppe)
+> PR #93 — merged 2026-04-18
+
+---
+
+## Vad loggas — snabbsummering
+
+| Händelse | Nivå | Fält som loggas |
+|----------|------|-----------------|
+| Misslyckad inloggning — email finns inte | `warn` | event, reason: `user_not_found`, path, method, ip |
+| Misslyckad inloggning — fel lösenord | `warn` | event, reason: `invalid_password`, userId, path, method, ip |
+| Lyckad inloggning | `info` | event, userId, role, path, method, ip |
+| Logout | `info` | event, userId, path, method, ip |
+| ACL-avslag 401 (ej inloggad) | `warn` | event, reason: `unauthenticated`, path, method, ip |
+| ACL-avslag 403 (inloggad, saknar behörighet) | `warn` | event, reason: `forbidden`, userId, path, method, ip |
+| Alla HTTP-requests | `info` | method, url, ip, statusCode, responseTime |
+| Serverfel (5xx) | `error` | event, felmeddelande, stack trace, path, method, ip |
+
+**Loggas aldrig:** lösenord, JWT-tokens, request body, cookies, e-postadresser.
+
+**Filtreras bort:** `/api/health` och OPTIONS-requests (CORS preflight).
 
 ---
 
@@ -32,6 +49,25 @@ Explicit säkerhetsloggning på fyra punkter:
 Explicit säkerhetsloggning när åtkomst nekas:
 - `acl_denied` med `reason: "unauthenticated"` (ingen token, 401)
 - `acl_denied` med `reason: "forbidden"` (inloggad men saknar behörighet, 403)
+
+---
+
+## Var hamnar loggarna?
+
+Pino skriver all output till **stdout** (standardutdata). Applikationen sparar ingenting till fil eller databas, det är plattformens ansvar att fånga upp loggarna. Detta följer [12-factor app](https://12factor.net/logs)-principen för moderna molnapplikationer.
+
+| Miljö | Hur loggarna nås |
+|-------|-----------------|
+| Lokal dev | Direkt i terminalen (färgad output med `LOG_PRETTY=true`) |
+| Docker | `docker logs <container-namn>` |
+| Molnplattform (Railway / Vercel / AWS) | Plattformens inbyggda loggvy fångar stdout automatiskt |
+
+**Kopplingen till Docker:**
+När vi kör API:et i en Docker-container fångar Docker automatiskt all stdout från containern. Det innebär att Pino-loggarna finns tillgängliga utan någon extra konfiguration, vi behöver inte montera volymer eller installera extra agenter. En fil inne i containern vore fel väg: containrar är kortlivade och filer raderas vid omstart eller redeploy.
+
+Alla större molnplattformar (Railway, Vercel, AWS ECS/App Runner m.fl.) fångar container-stdout och erbjuder en inbyggd loggvy. Valet av plattform påverkar inte loggningen, Pino fungerar likadant oavsett.
+
+I ett mer avancerat produktionssystem skulle man koppla loggarna vidare till ett centraliserat log-aggregeringsverktyg (t.ex. Loki, ELK eller Datadog), men det är utanför scope för detta projekt.
 
 ---
 
