@@ -1,6 +1,7 @@
 # Pino-loggning i Joinly API
 
 > PR #93 — merged 2026-04-18
+> Uppdaterad 2026-04-22: lagt till produktionsvision (Loki/Grafana) och koppling till monitoring
 
 ---
 
@@ -67,7 +68,7 @@ När vi kör API:et i en Docker-container fångar Docker automatiskt all stdout 
 
 Alla större molnplattformar (Railway, Vercel, AWS ECS/App Runner m.fl.) fångar container-stdout och erbjuder en inbyggd loggvy. Valet av plattform påverkar inte loggningen, Pino fungerar likadant oavsett.
 
-I ett mer avancerat produktionssystem skulle man koppla loggarna vidare till ett centraliserat log-aggregeringsverktyg (t.ex. Loki, ELK eller Datadog), men det är utanför scope för detta projekt.
+I ett mer avancerat produktionssystem kopplar man loggarna vidare till ett centraliserat log-aggregeringsverktyg. Se avsnittet **Produktionsvision** längre ned för en genomtänkt setup vi skulle implementera om projektet gick skarpt.
 
 ---
 
@@ -172,9 +173,92 @@ logger.info({ event: "something_happened", userId, ip: req.ip })
 
 ---
 
+## Produktionsvision: Pino → Loki → Grafana → Discord
+
+Om Joinly gick skarpt i produktion skulle vi utöka loggningen med ett centraliserat log-aggregeringssystem. Pino stödjer flera mål samtidigt via transports -- stdout (som idag) och ett externt verktyg kan köras parallellt utan prestandapåverkan.
+
+### Arkitektur
+
+```
+Railway                          VPS                           Discord
+┌──────────────┐                 ┌──────────────────┐         ┌────────┐
+│ Node API     │                 │ Loki             │         │        │
+│  + pino      │──── HTTPS ─────►│  (logglagring)   │         │        │
+│              │     push        │                  │         │        │
+│  stdout ────►│ Railway logvy   └────────┬─────────┘         │ #larm  │
+└──────────────┘                          │                   │        │
+                                          ▼                   │        │
+                                 ┌──────────────────┐         │        │
+                                 │ Grafana          │────────►│        │
+                                 │  - loggsök UI    │ webhook │        │
+                                 │  - larmregler    │         └────────┘
+                                 └──────────────────┘
+```
+
+### Komponenter
+
+**På Railway (befintlig miljö)**
+
+Pino konfigureras med två mål via `pino`-transports:
+
+```typescript
+const logger = pino({
+  transport: {
+    targets: [
+      { target: "pino-pretty", options: { destination: 1 } },
+      {
+        target: "pino-loki",
+        options: {
+          host: "https://loki.example.com",
+          basicAuth: { username: "joinly", password: process.env.LOKI_PASSWORD },
+          labels: { app: "joinly-api", env: "production" },
+        },
+      },
+    ],
+  },
+});
+```
+
+`pino-loki`-transporten hanterar batching, retry och buffring -- nätverksfel mot Loki påverkar inte applikationens prestanda.
+
+**På VPS**
+
+Två containers bakom en reverse proxy (t.ex. Traefik/Nginx) med TLS och egna subdomäner:
+
+- **Loki** -- tar emot, lagrar och indexerar loggarna. Filsystem-lagring, en container.
+- **Grafana** -- UI för att söka loggar + motor som kör larmregler. En container.
+
+Loki skyddas med Basic Auth.
+
+### Larmflöde
+
+Grafana kör LogQL-frågor mot Loki på schema (t.ex. var 30:e sekund). Exempel på larmvillkor:
+
+- Fler än 10 `login_failed` från samma IP på 5 minuter -- möjlig brute force
+- Fler än 3 st 5xx-fel på 1 minut -- server i problem
+- Upprepade `acl_denied` från samma userId -- möjlig behörighetsprobning
+
+När villkor uppfylls skickar Grafana en Discord-webhook direkt via inbyggd alerting.
+
+### Varför detta inte är byggt nu
+
+Scope och tid. Pino till stdout är implementerat och fungerar. Loki/Grafana-stacken är en extra container-setup som tillför inget nytt för applikationens funktionalitet inom ramen för kursen. Arkitekturen är genomtänkt och redo att implementeras.
+
+---
+
 ## Koppling till kurskrav
+
+Från checklistan (sektion 9 -- Loggning & monitoring):
+
+| Checklistpunkt | Status | Lösning |
+|---|---|---|
+| Loggar finns för det vi vill bevaka | Implementerat | Pino JSON-loggning |
+| Grundläggande monitoring/health finns | Implementerat | `/api/health` + Uptime Kuma |
+| Vi vet hur vi märker att något gått fel | Implementerat | Uptime Kuma med Discord-alert |
+| Rapporter/larm på applikationsnivå | Vision dokumenterad | Pino → Loki → Grafana → Discord |
 
 Från G/VG-checklistan i styrdokumentet:
 - [x] **Strukturerad loggning (Pino) finns i koden** ← klar
 - [x] **Säkerhetshändelser loggas** (login, ACL-avslag) ← klar
 - [x] **GDPR-hänsyn i loggning** (inga lösenord/tokens/emails) ← klar
+- [x] **Vi vet hur vi märker att något gått fel** (Uptime Kuma + produktionsvision) ← klar
