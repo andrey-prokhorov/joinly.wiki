@@ -189,7 +189,7 @@ Railway (API stdout) ──► pino-transport-script ──► Discord webhook
                               (filter på warn/error-events)
 ```
 
-**Alternativ 2: Loki → Grafana → Discord**
+**Alternativ 2: [Loki](https://github.com/grafana/loki) → Grafana → Discord**
 
 Full log-aggregeringsstack för sökbarhet, historik och avancerade larmregler. Mer att driftsätta men ger LogQL-baserade realtidslarm och ett sökbart loggarkiv.
 
@@ -241,20 +241,20 @@ const logger = pino({
 });
 ```
 
-`pino-loki`-transporten hanterar batching, retry och buffring -- nätverksfel mot Loki påverkar inte applikationens prestanda.
+`pino-loki`-transporten hanterar batching, retry och buffring -- nätverksfel mot [Loki](https://github.com/grafana/loki) påverkar inte applikationens prestanda.
 
 **På VPS**
 
 Två containers bakom en reverse proxy (t.ex. Traefik/Nginx) med TLS och egna subdomäner:
 
-- **Loki** -- tar emot, lagrar och indexerar loggarna. Filsystem-lagring, en container.
+- **[Loki](https://github.com/grafana/loki)** -- tar emot, lagrar och indexerar loggarna. Filsystem-lagring, en container.
 - **Grafana** -- UI för att söka loggar + motor som kör larmregler. En container.
 
-Loki skyddas med Basic Auth.
+[Loki](https://github.com/grafana/loki) skyddas med Basic Auth.
 
 ### Larmflöde
 
-Grafana kör LogQL-frågor mot Loki på schema (t.ex. var 30:e sekund). Exempel på larmvillkor:
+Grafana kör LogQL-frågor mot [Loki](https://github.com/grafana/loki) på schema (t.ex. var 30:e sekund). Exempel på larmvillkor:
 
 - Fler än 10 `login_failed` från samma IP på 5 minuter -- möjlig brute force
 - Fler än 3 st 5xx-fel på 1 minut -- server i problem
@@ -264,7 +264,7 @@ När villkor uppfylls skickar Grafana en Discord-webhook direkt via inbyggd aler
 
 ### Varför detta inte är byggt nu
 
-Scope och tid. Pino till stdout är implementerat och fungerar. Loki/Grafana-stacken är en extra container-setup som tillför inget nytt för applikationens funktionalitet inom ramen för kursen. Arkitekturen är genomtänkt och redo att implementeras.
+Scope och tid. Pino till stdout är implementerat och fungerar. [Loki](https://github.com/grafana/loki)/Grafana-stacken är en extra container-setup som tillför inget nytt för applikationens funktionalitet inom ramen för kursen. Arkitekturen är genomtänkt och redo att implementeras.
 
 ---
 
