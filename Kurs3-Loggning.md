@@ -1,6 +1,7 @@
 # Pino-loggning i Joinly API
 
 > PR #93 — merged 2026-04-18
+> Åtgärdar [[Kurs3-STRIDE|STRIDE]] R1 (Repudiation) — identifierat i hotmodelleringen som högprioriterat hot
 > Uppdaterad 2026-04-22: lagt till produktionsvision (Loki/Grafana) och koppling till monitoring
 
 ---

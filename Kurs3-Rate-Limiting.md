@@ -1,7 +1,7 @@
 # Rate limiting på write-endpoints
 
-> PR #96 — feature/rate-limit-write-endpoints
-> Åtgärdar STRIDE D1 (Denial of Service)
+> PR #96 — merged
+> Åtgärdar [[Kurs3-STRIDE|STRIDE]] D1 (Denial of Service) — identifierat i hotmodelleringen som högprioriterat hot
 
 ---
 
