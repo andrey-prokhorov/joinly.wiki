@@ -173,6 +173,27 @@ logger.info({ event: "something_happened", userId, ip: req.ip })
 
 ---
 
+## Produktionsvision: extern loggstreaming
+
+Pino skriver all output till stdout. Det är ett medvetet val enligt [12-factor app](https://12factor.net/logs)-principen: applikationen ansvarar inte för att spara eller vidarebefordra loggar, det är plattformens och infrastrukturens ansvar. Konsekvensen är att loggarna kan kopplas till valfritt externt verktyg utan att applikationskoden ändras.
+
+Det finns två tydliga nivåer att välja på beroende på behov:
+
+**Alternativ 1: Lättviktig Pino-transport**
+
+En enkel Node-process kan konsumera Pino-strömmen från stdout och skicka vidare utvalda händelser som Discord- eller Slack-notiser, e-post, eller webhooks. Vi har byggt ett sådant verktyg och testat mönstret. Det kräver inga extra containers, ingen databas och ingen löpande infrastruktur. Rätt för mindre projekt och snabb iteration.
+
+```
+Railway (API stdout) ──► pino-transport-script ──► Discord webhook
+                              (filter på warn/error-events)
+```
+
+**Alternativ 2: Loki → Grafana → Discord**
+
+Full log-aggregeringsstack för sökbarhet, historik och avancerade larmregler. Mer att driftsätta men ger LogQL-baserade realtidslarm och ett sökbart loggarkiv.
+
+---
+
 ## Produktionsvision: Pino → Loki → Grafana → Discord
 
 Om Joinly gick skarpt i produktion skulle vi utöka loggningen med ett centraliserat log-aggregeringssystem. Pino stödjer flera mål samtidigt via transports -- stdout (som idag) och ett externt verktyg kan köras parallellt utan prestandapåverkan.
@@ -257,7 +278,7 @@ Från checklistan (sektion 9 -- Loggning & monitoring):
 | Vi vet hur vi märker att något gått fel | Implementerat | Uptime Kuma med Discord-alert |
 | Rapporter/larm på applikationsnivå | Vision dokumenterad | Pino → Loki → Grafana → Discord |
 
-Från G/VG-checklistan i styrdokumentet:
+Från checklistan:
 - [x] **Strukturerad loggning (Pino) finns i koden** ← klar
 - [x] **Säkerhetshändelser loggas** (login, ACL-avslag) ← klar
 - [x] **GDPR-hänsyn i loggning** (inga lösenord/tokens/emails) ← klar
