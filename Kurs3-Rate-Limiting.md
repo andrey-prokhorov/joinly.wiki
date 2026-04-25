@@ -1,7 +1,7 @@
 # Rate limiting på write-endpoints
 
 > PR #96 — merged
-> Åtgärdar [[Kurs3-STRIDE|STRIDE]] D1 (Denial of Service) — identifierat i hotmodelleringen som högprioriterat hot
+> Åtgärdar [STRIDE](https://github.com/andrey-prokhorov/joinly/wiki/Kurs3-STRIDE) D1 (Denial of Service) — identifierat i hotmodelleringen som högprioriterat hot
 
 ---
 

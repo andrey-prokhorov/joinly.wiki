@@ -80,7 +80,7 @@ Loggas aldrig: lösenord, JWT-tokens, request body, cookies, e-postadresser.
 
 **Koppling till STRIDE:** Löser R1. Loggarna gör det möjligt att i efterhand detektera mönster kopplade till S2 (tokenstöld), T1 (XSS-försök) och D1 (floodning av endpoints).
 
-**Extern streaming:** Pino skriver all output till stdout enligt 12-factor-principen. Det innebär att loggarna kan kopplas till ett externt verktyg utan att ändra en rad applikationskod. Alternativ sträcker sig från ett lättviktigt skript som konsumerar Pino-strömmen och skickar notiser, till en fullständig [Loki](https://github.com/grafana/loki)/Grafana-stack med LogQL-baserade larmregler. Arkitekturen är genomtänkt och redo. Se [[Kurs3-Loggning#Produktionsvision]] för detaljer om hur en sådan setup skulle se ut.
+**Extern streaming:** Pino skriver all output till stdout enligt 12-factor-principen. Det innebär att loggarna kan kopplas till ett externt verktyg utan att ändra en rad applikationskod. Alternativ sträcker sig från ett lättviktigt skript som konsumerar Pino-strömmen och skickar notiser, till en fullständig [Loki](https://github.com/grafana/loki)/Grafana-stack med LogQL-baserade larmregler. Arkitekturen är genomtänkt och redo. Se [Kurs3-Loggning](https://github.com/andrey-prokhorov/joinly/wiki/Kurs3-Loggning) för detaljer om hur en sådan setup skulle se ut.
 
 ---
 
@@ -128,7 +128,7 @@ Designprincip: explicit opt-in är säkrare än opt-out. Man måste aktivt sätt
 
 **Problemet:** Rate limiting finns bara på `/login` och `/register`. En autentiserad användare kan utan begränsning skapa events, skicka chat-meddelanden och registrera sig för events. En skadlig inloggad användare kan automatisera requests och fylla databasen, belasta servern och degradera tjänsten för alla.
 
-**Åtgärd (PR #96):** Rate limiting tillagt på alla write-endpoints med individuella gränser anpassade efter förväntad användningsfrekvens. Se [[Kurs3-Rate-Limiting]] för detaljer.
+**Åtgärd (PR #96):** Rate limiting tillagt på alla write-endpoints med individuella gränser anpassade efter förväntad användningsfrekvens. Se [Kurs3-Rate-Limiting](https://github.com/andrey-prokhorov/joinly/wiki/Kurs3-Rate-Limiting) för detaljer.
 
 **Status:** ✅ Åtgärdat
 
