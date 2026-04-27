@@ -263,6 +263,7 @@ Pipeline blockerar deploy om antingen Trivy eller Grype hittar CRITICAL/HIGH med
 | `JWT_SECRET` | Genererad med `openssl rand -base64 32` |
 | `SEED_USER_PASSWORD` | Starkt lösenord (inga `!` eller `@`, kraschar i bash) |
 | `RATE_LIMIT_ENABLED` | `true` |
+| `REGISTRATION_ENABLED` | `false` (stänger signup utan kodändring, default `true`) |
 | `PORT` | `3001` |
 | `CORS_ORIGIN` | App-servicens publika URL (med `https://`) |
 
