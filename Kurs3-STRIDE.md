@@ -2,7 +2,7 @@
 
 > Genomförd: 2026-04-16  
 > Baserad på granskning av faktisk källkod i `api/src/` och `app/src/`  
-> Uppdaterad: 2026-04-21 (R1 åtgärdad, I1 åtgärdad, T4 tillagd, S3/I5/R3 tillagda från Andreys analys)
+> Uppdaterad: 2026-05-27 (R1 åtgärdad, I1 åtgärdad + förstärkt med dynamisk import, T4 tillagd, S3/I5/R3 tillagda från Andreys analys)
 
 ---
 
@@ -53,7 +53,7 @@ De fyra hoten markerade med 🔴 bedömdes ha tillräckligt hög kombination av 
 |---|-----|--------|--------|
 | R1 | Ingen persistent loggning | Pino med strukturerad JSON-loggning | ✅ Åtgärdat (PR #93) |
 | T1 | JWT lagrad i localStorage, stöldrisk via XSS | Dokumenterat riskval med motivering | 📝 Hanterat |
-| I1 | Swagger publikt exponerat | `SWAGGER_ENABLED`-flagga, dolt per default i produktion | ✅ Åtgärdat (PR #94) |
+| I1 | Swagger publikt exponerat | `SWAGGER_ENABLED`-flagga dolt per default + dynamisk import blockerar modulen i produktion | ✅ Åtgärdat (PR #94) |
 | D1 | Rate limiting saknas på write-endpoints | express-rate-limit på events/chat/registrations | ✅ Åtgärdat (PR #96) |
 
 ---
@@ -119,6 +119,17 @@ SWAGGER_ENABLED=false  → Swagger dolt
 ```
 
 Designprincip: explicit opt-in är säkrare än opt-out. Man måste aktivt sätta flaggan för att exponera Swagger och kan inte glömma bort att stänga av det.
+
+**Förstärkt skydd via dynamisk import:** Under arbetet med containerisering (kurs 3) upptäcktes att `swagger-jsdoc` låg i `devDependencies` men importerades på modulnivå i `swagger.js`. Det kraschade containern efter `npm prune --production` eftersom paketet saknas i produktionsimagen. Lösningen var en dynamisk import inuti `if (config.swagger.enabled)`:
+
+```typescript
+if (config.swagger.enabled) {
+  const swagger = await import("./swagger.js");
+  // ...
+}
+```
+
+Det innebär att importen aldrig körs i produktion och `swagger-jsdoc` aldrig laddas. PR #94 stängde av Swagger via config; den dynamiska importen stänger av den på modulnivå. Två oberoende kontroller för samma hot.
 
 ---
 

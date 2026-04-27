@@ -28,6 +28,9 @@ Användare (webbläsare)
   api:  https://api-production-4072.up.railway.app
 ```
 
+**Vad betyder "Railway terminerar" i diagrammet?**
+HTTPS-trafiken krypteras hela vägen från webbläsaren till Railways edge. Där dekrypterar Railway anslutningen (TLS-terminering) och skickar vidare plain HTTP internt till containern. Containern behöver alltså inte hantera SSL-certifikat eller HTTPS-konfiguration alls. Railway sköter det automatiskt med egna certifikat.
+
 **Varför publika URLs (inte interna)?**
 App-servicen är en React SPA. Nginx serverar bara statiska filer; JavaScript-bundelln laddas ner till användarens webbläsare och kör där. API-anropen görs från webbläsaren, ut på internet. Webbläsaren har ingen tillgång till Railwys interna DNS, så `*.railway.internal`-adresser går inte att nå därifrån.
 
