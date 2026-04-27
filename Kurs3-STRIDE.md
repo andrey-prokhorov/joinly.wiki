@@ -2,7 +2,7 @@
 
 > Genomförd: 2026-04-16  
 > Baserad på granskning av faktisk källkod i `api/src/` och `app/src/`  
-> Uppdaterad: 2026-05-27 (R1 åtgärdad, I1 åtgärdad + förstärkt med dynamisk import, T4 tillagd, S3/I5/R3 tillagda från Andreys analys)
+> Uppdaterad: 2026-04-27 (R1 åtgärdad, I1 åtgärdad + förstärkt med dynamisk import, T4 tillagd, S3/I5/R3 tillagda från Andreys analys)
 
 ---
 
