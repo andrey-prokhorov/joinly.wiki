@@ -55,6 +55,7 @@ De fyra hoten markerade med 🔴 bedömdes ha tillräckligt hög kombination av 
 | T1 | JWT lagrad i localStorage, stöldrisk via XSS | Dokumenterat riskval med motivering | 📝 Hanterat |
 | I1 | Swagger publikt exponerat | `SWAGGER_ENABLED`-flagga dolt per default + dynamisk import blockerar modulen i produktion | ✅ Åtgärdat (PR #94) |
 | D1 | Rate limiting saknas på write-endpoints | express-rate-limit på events/chat/registrations | ✅ Åtgärdat (PR #96) |
+| S3 | Falska registreringar, ingen e-postverifiering | Dokumenterat riskval + `REGISTRATION_ENABLED`-flagga som operationell kontroll | 📝 Hanterat |
 
 ---
 
@@ -142,6 +143,24 @@ Det innebär att importen aldrig körs i produktion och `swagger-jsdoc` aldrig l
 **Åtgärd (PR #96):** Rate limiting tillagt på alla write-endpoints med individuella gränser anpassade efter förväntad användningsfrekvens. Se [Kurs3-Rate-Limiting](https://github.com/andrey-prokhorov/joinly/wiki/Kurs3-Rate-Limiting) för detaljer.
 
 **Status:** ✅ Åtgärdat
+
+---
+
+### S3: Falska registreringar, ingen e-postverifiering
+
+**Drabbad komponent:** Backend (`/api/auth/register`)
+
+**Problemet:** Vem som helst kan skapa ett konto på den publika URL:en utan att behöva bekräfta att e-postadressen faktiskt tillhör dem. Det innebär två saker: dels kan någon registrera sig med en annans e-postadress, dels kan en angripare fylla systemet med falska konton. Utan e-postverifiering finns det inget sätt att skilja på verkliga användare och automatiserade registreringar.
+
+**Varför vi inte implementerade e-postverifiering:** En korrekt lösning kräver en transaktionell e-posttjänst (Resend, SendGrid eller liknande) med API-nyckel, konfiguration och ett eget flöde: generera en token, sätt en utgångstid, skicka mailet, hantera retry om mailet aldrig öppnas, och hantera edge-cases som utgångna eller redan använda tokens. Det är ett eget litet delprojekt. Vi bedömde att den tid det tar inte är motiverad för ett demoprojekt med begränsad exponering, och valde att prioritera containerisering och deployment istället.
+
+**Mildrande kontroller:**
+
+- JWT-autentisering krävs för alla meningsfulla åtgärder. Ett falskt konto kan inte göra skada utan att logga in, och inloggning kräver rätt lösenord för den e-postadress som registrerades.
+- Rate limiting på `/register`-endpointen begränsar hur snabbt automatiserade registreringar kan ske.
+- `REGISTRATION_ENABLED`-miljövariabel (operationell kontroll): sätt `REGISTRATION_ENABLED=false` i Railway och trigga en redeploy för att stänga registrering helt utan kodändring. Användbart när appen körs som demo och inga nya konton ska kunna skapas.
+
+**Hantering:** Dokumenterat medvetet riskval. Samma princip som för T1: vi identifierar hotet, väger alternativet och motiverar beslutet. Det är vad *risk acceptance* innebär i säkerhetsarbete. Om projektet hade gått i skarp produktion med riktiga användare hade e-postverifiering varit ett krav.
 
 ---
 
