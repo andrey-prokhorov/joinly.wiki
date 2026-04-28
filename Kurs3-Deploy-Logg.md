@@ -83,7 +83,7 @@ Lösning: projekt-token från Railway → Project → Settings → Tokens räcke
 
 ### 4. Namnkollision i GitHub Secrets
 
-Repot har befintliga secrets från andra teammedlemmar. Risk att skriva över fel secret. Löste med `DEPLOY_`-prefix på alla nya secrets och variables.
+Repot har flertalet befintliga secrets sedan tidigare. Risk att skriva över fel secret. Löste med `DEPLOY_`-prefix på alla nya secrets och variables.
 
 ### 5. Vite bränner in env-variabler vid byggtid
 
