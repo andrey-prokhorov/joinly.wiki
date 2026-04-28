@@ -248,6 +248,6 @@ Vid en brute force-incident ersätter du `login_success` med `login_failed` och 
 
 Pino är designat för att skicka strukturerade JSON-loggar via HTTP streams till externa system (Grafana, Datadog, Betterstack). Vi har praktiskt testat och verifierat att det mönstret fungerar i ett annat system (Pino till HTTP stream till aktiv statusövervakning), men valde att inte implementera det i Joinly inom ramen för kursen. Beslutet är inte en kunskapsbrist utan en medveten tidsprioritering.
 
-**E-postverifiering vid registrering:** Joinly verifierar inte att en e-postadress faktiskt tillhör den som registrerar sig. Vem som helst kan skapa ett konto. Mitigation är `REGISTRATION_ENABLED=false` i Railway Variables, vilket stänger endpointen direkt utan redeploy. Se Playbook 4.
+**E-postverifiering vid registrering:** Joinly verifierar inte att en e-postadress faktiskt tillhör den som registrerar sig. Vem som helst kan skapa ett konto. Mitigation är `REGISTRATION_ENABLED=false` i Railway Variables, vilket stänger endpointen direkt utan redeploy. Default är `true` — om variabeln inte sätts är registrering öppen. Se Playbook 4.
 
 **Formell staging-miljö:** Vi kör dev lokalt och prod på Railway. Rollback via Railway-konsolen är vår staging-ekvivalent vid akuta incidenter.

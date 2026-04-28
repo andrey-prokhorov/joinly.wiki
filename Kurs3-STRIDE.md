@@ -158,7 +158,7 @@ Det innebär att importen aldrig körs i produktion och `swagger-jsdoc` aldrig l
 
 - JWT-autentisering krävs för alla meningsfulla åtgärder. Ett falskt konto kan inte göra skada utan att logga in, och inloggning kräver rätt lösenord för den e-postadress som registrerades.
 - Rate limiting på `/register`-endpointen begränsar hur snabbt automatiserade registreringar kan ske.
-- `REGISTRATION_ENABLED`-miljövariabel (operationell kontroll): sätt `REGISTRATION_ENABLED=false` i Railway och trigga en redeploy för att stänga registrering helt utan kodändring. Användbart när appen körs som demo och inga nya konton ska kunna skapas.
+- `REGISTRATION_ENABLED`-miljövariabel (operationell kontroll): sätt `REGISTRATION_ENABLED=false` i Railway och trigga en redeploy för att stänga registrering helt utan kodändring. Default är `true` — om variabeln inte sätts är registrering öppen. Användbart när appen körs som demo och inga nya konton ska kunna skapas.
 
 **Hantering:** Dokumenterat medvetet riskval. Samma princip som för T1: vi identifierar hotet, väger alternativet och motiverar beslutet. Det är vad *risk acceptance* innebär i säkerhetsarbete. Om projektet hade gått i skarp produktion med riktiga användare hade e-postverifiering varit ett krav.
 
