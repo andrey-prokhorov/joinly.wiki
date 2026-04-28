@@ -51,10 +51,10 @@ De fyra hoten markerade med 🔴 bedömdes ha tillräckligt hög kombination av 
 
 | # | Hot | Åtgärd | Status |
 |---|-----|--------|--------|
-| R1 | Ingen persistent loggning | Pino med strukturerad JSON-loggning | ✅ Åtgärdat (PR #93) |
+| R1 | Ingen persistent loggning | Pino med strukturerad JSON-loggning | ✅ Åtgärdat [(PR #93)](https://github.com/andrey-prokhorov/joinly/pull/93) |
 | T1 | JWT lagrad i localStorage, stöldrisk via XSS | Dokumenterat riskval med motivering | 📝 Hanterat |
 | I1 | Swagger publikt exponerat | `SWAGGER_ENABLED`-flagga dolt per default + dynamisk import blockerar modulen i produktion | ✅ Åtgärdat (PR #94) |
-| D1 | Rate limiting saknas på write-endpoints | express-rate-limit på events/chat/registrations | ✅ Åtgärdat (PR #96) |
+| D1 | Rate limiting saknas på write-endpoints | express-rate-limit på events/chat/registrations | ✅ Åtgärdat [(PR #96)](https://github.com/andrey-prokhorov/joinly/pull/96) |
 | S3 | Falska registreringar, ingen e-postverifiering | Dokumenterat riskval + `REGISTRATION_ENABLED`-flagga som operationell kontroll | 📝 Hanterat |
 
 ---
