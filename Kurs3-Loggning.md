@@ -2,7 +2,7 @@
 
 > PR #93 — merged 2026-04-18
 > Åtgärdar [STRIDE](https://github.com/andrey-prokhorov/joinly/wiki/Kurs3-STRIDE) R1 (Repudiation) — identifierat i hotmodelleringen som högprioriterat hot
-> Uppdaterad 2026-04-22: lagt till produktionsvision (Loki/Grafana) och koppling till monitoring
+> Uppdaterad 2026-04-28: lagt till Railway Log Explorer-avsnitt med verifierad söksyntax och exempel från produktion
 
 ---
 
@@ -62,14 +62,67 @@ Pino skriver all output till **stdout** (standardutdata). Applikationen sparar i
 |-------|-----------------|
 | Lokal dev | Direkt i terminalen (färgad output med `LOG_PRETTY=true`) |
 | Docker | `docker logs <container-namn>` |
-| Molnplattform (Railway / Vercel / AWS) | Plattformens inbyggda loggvy fångar stdout automatiskt |
+| Railway | Log Explorer under Observability-fliken (se nedan) |
+| Vercel / AWS m.fl. | Plattformens inbyggda loggvy fångar stdout automatiskt |
 
 **Kopplingen till Docker:**
 När vi kör API:et i en Docker-container fångar Docker automatiskt all stdout från containern. Det innebär att Pino-loggarna finns tillgängliga utan någon extra konfiguration, vi behöver inte montera volymer eller installera extra agenter. En fil inne i containern vore fel väg: containrar är kortlivade och filer raderas vid omstart eller redeploy.
 
-Alla större molnplattformar (Railway, Vercel, AWS ECS/App Runner m.fl.) fångar container-stdout och erbjuder en inbyggd loggvy. Valet av plattform påverkar inte loggningen, Pino fungerar likadant oavsett.
-
 I ett mer avancerat produktionssystem kopplar man loggarna vidare till ett centraliserat log-aggregeringsverktyg. Se avsnittet **Produktionsvision** längre ned för en genomtänkt setup vi skulle implementera om projektet gick skarpt.
+
+---
+
+## Railway Log Explorer — verifierat i produktion
+
+> Verifierat 2026-04-28 mot live-miljön på Railway.
+
+Railway har två loggvyer — de ser olika ut och används till olika saker:
+
+| Vy | Var | Vad visas |
+|----|-----|-----------|
+| Projektvyn | Klicka på en service | Förenklad textvy. Pino-rader visas som `"request completed"` — inga sökbara fält. |
+| **Log Explorer** | Observability-fliken → Log Explorer | Full JSON med sökbara fält. Det är detta som är användbart för incidentutredning. |
+
+**Pinos fält hamnar under `attributes` i Railway** och söks med syntaxen `@fältnamn:värde`.
+
+### Användbara filter
+
+| Filter | Vad det visar |
+|--------|---------------|
+| `@event:login_failed` | Misslyckade inloggningsförsök |
+| `@event:login_success` | Lyckade inloggningar |
+| `@event:acl_denied` | Behörighetsvägran (403) |
+| `@event:server_error` | Ohanterade serverfel (500) |
+| `@httpStatus:429` | Rate limit nådd |
+| `@ip:1.2.3.4` | Alla requests från en specifik IP |
+
+Filter kan kombineras: `@event:login_failed @ip:1.2.3.4`
+
+### Exempel: sökning på `@event:login_success`
+
+En träff ser ut så här i Log Explorer:
+
+```json
+{
+  "message": "",
+  "severity": "info",
+  "attributes": {
+    "ip": "157.52.122.39",
+    "service": "joinly-api",
+    "event": "login_success",
+    "userId": "584c2e8d-061a-42d8-a3bf-8649e0f69680",
+    "role": "user",
+    "path": "/api/auth/login",
+    "method": "POST",
+    "level": "info"
+  },
+  "timestamp": "2026-04-28T08:12:31.827474034Z"
+}
+```
+
+Fälten `event`, `ip`, `userId` och `role` är exakt de fält vi lade till explicit i `auth.ts` och `acl.ts`. Det bekräftar att loggdesignen fungerar som tänkt i produktion.
+
+**Loggar rensas inte vid redeploy.** Varje deployment behåller sina egna loggar inom retentionsfönstret (7 dagar på Hobby-plan). Det går att gå tillbaka och undersöka ett krasch-deploy även efter att man redan rullat tillbaka till en fungerande version.
 
 ---
 
