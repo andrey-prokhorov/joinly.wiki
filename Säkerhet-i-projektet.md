@@ -2,6 +2,8 @@
 
 Beskrivning av grundläggande skydd av data, identitet och åtkomst i Joinly.
 
+_Senast uppdaterad: 2026-04-28_
+
 ---
 
 ## Backend
@@ -26,16 +28,25 @@ Login-endpointen kör alltid `bcrypt.compare()`, även om användaren inte finns
 
 ### Rate Limiting
 
-Auth-endpoints skyddas mot brute-force:
+Auth-endpoints och write-endpoints skyddas mot brute-force och missbruk:
 
 | Endpoint | Gräns per IP | Gräns per email | Fönster |
 |----------|-------------|-----------------|---------|
 | `/api/auth/register` | 5 req | - | 15 min |
 | `/api/auth/login` | 10 req | 5 req | 15 min |
+| `POST /api/events` | 10 req | - | 15 min |
+| `PUT /api/events/:id` | 20 req | - | 15 min |
+| `DELETE /api/events/:id` | 10 req | - | 15 min |
+| `POST /api/events/:id/chat` | 30 req | - | 15 min |
+| Event-registrering/avanmälan | 10 req | - | 15 min |
 
 Login har dubbel rate limiting (IP + email) för att skydda mot distribuerade attacker.
 
 Maximal lösenordslängd (128 tecken) förhindrar DoS via extremt långa lösenord som belastar bcrypt-hashning.
+
+### Request Body Size Limit
+
+`express.json({ limit: "10kb" })` begränsar storleken på inkommande JSON-payloads. Det skyddar mot DoS-attacker där en angripare skickar enorma request-bodies för att tömma serverns minne. Alla legitima anrop i Joinly är långt under 1 kB.
 
 ### ACL - Rollbaserad åtkomstkontroll
 
@@ -103,6 +114,23 @@ Rate limiting är avstängd i CI (`RATE_LIMIT_ENABLED=false`) eftersom Newman-te
 - JWT-token sparas i localStorage och skickas automatiskt i `Authorization`-headern
 - End-to-end-tester (Playwright) körs vid varje PR - 3 testfiler (startsida, eventlista, eventdetaljer)
 - `npm audit` körs vid varje PR (blockerar vid HIGH/CRITICAL)
+
+### Content Security Policy (nginx)
+
+Frontend-appen serveras av nginx och skickar en `Content-Security-Policy`-header med varje svar:
+
+```
+default-src 'self'
+script-src 'self'                          ← blockerar XSS-scriptinjektion
+style-src 'self' 'unsafe-inline'           ← krävs för MUI/Emotion runtime styles
+img-src 'self' data:
+connect-src 'self' https://api-production-4072.up.railway.app
+font-src 'self' data:
+object-src 'none'                          ← blockerar Flash och plugins
+base-uri 'self'
+```
+
+`script-src 'self'` är det viktigaste direktivet — det blockerar exekvering av injicerade scripts (XSS). `style-src 'unsafe-inline'` krävs för att MUI:s CSS-in-JS (Emotion) injicerar `<style>`-taggar i DOM vid runtime.
 
 ---
 
