@@ -47,7 +47,7 @@ Analysen täcker hela systemet: frontend, backend/API, databas och CI/CD-pipelin
 | E1 | Elevation of Privilege | Frontend route-skydd kringgås (klientsidigt JS) | Medium | Låg | 🟢 Låg |
 | E2 | Elevation of Privilege | PUT/DELETE på annans event via ID-manipulation | Låg | Hög | 🟢 Låg |
 
-De fyra hoten markerade med 🔴 bedömdes ha tillräckligt hög kombination av sannolikhet och konsekvens för att prioriteras för åtgärd. Övriga hot är antingen redan kontrollerade eller accepterade på grund av låg sannolikhet eller begränsad konsekvens.
+De fyra hoten markerade med 🔴 bedömdes ha tillräckligt hög kombination av sannolikhet och konsekvens för att prioriteras för åtgärd. S3 (falska registreringar) har lägre prioritet men togs med eftersom det kräver ett aktivt riskval och en operationell kontroll. Övriga hot är antingen redan kontrollerade eller accepterade på grund av låg sannolikhet eller begränsad konsekvens.
 
 | # | Hot | Åtgärd | Status |
 |---|-----|--------|--------|
@@ -59,7 +59,7 @@ De fyra hoten markerade med 🔴 bedömdes ha tillräckligt hög kombination av 
 
 ---
 
-## Detaljer: de 4 högst prioriterade hoten
+## Detaljer: de 5 utvalda hoten
 
 ### R1: Ingen persistent loggning
 
