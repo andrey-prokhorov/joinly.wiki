@@ -1,13 +1,32 @@
 # Joinly
 
+> Senast uppdaterad: 2026-04-29
+
 **Joinly** är en inlämningsuppgift inom kursen "[DevSecOps med säkerhetsinriktning](https://www.nbi-handelsakademin.se/utbildningar/it-tech/devsecops-med-sakerhetsinriktning/)" på NBI-Handelsakademin. Beskrivning av uppgift finns på [denna sida](https://dsoht25d-hak.lms.nodehill.se/article/projektuppgift-devsevops-kultur-processer-och-automation).
 
-* frontend: https://joinly-frontend-production.up.railway.app/
-* backend: https://joinly-backend-production.up.railway.app/swagger
+## Kurs 3:
+* App (frontend): https://app-production-joinly.up.railway.app/
+* Api (backend): https://railway-hello-api-production.up.railway.app/health
+
+* Uptime Kuma för Joinly: https://uptime.coderebel.se/status/joinly
+
+- Docker GHCR -> Railway
+
+All dokumentation för Kurs 3 finns under sidor som börjar med **Kurs3**. Börja här: [Kurs3-Arkitektur](Kurs3-Arkitektur)
+
+| Sida | Innehåll |
+|------|----------|
+| [Kurs3-Arkitektur](Kurs3-Arkitektur) | Översikt, STRIDE-koppling, containerisering |
+| [Kurs3-STRIDE](Kurs3-STRIDE) | Hotmodellering och säkerhetsanalys |
+| [Kurs3-Loggning](Kurs3-Loggning) | Pino strukturerad loggning |
+| [Kurs3-Rate-Limiting](Kurs3-Rate-Limiting) | Rate limiting på write-endpoints |
+| [Kurs3-Deploy](Kurs3-Deploy) | Deployment på Railway |
+| [Kurs3-Deploy-Logg](Kurs3-Deploy-Logg) | Detaljerad deploy-logg |
+| [Kurs3-Incidenthantering](Kurs3-Incidenthantering) | Incidenthantering och post-mortem |
 
 ---
 
-## Vad vi byggde
+## Vad vi byggde (Kurs2)
 
 Joinly är en social webbapplikation för att hitta sällskap till aktiviteter som löpning, cykling och motorcykelturer. Användare kan skapa och anmäla sig till events, och chatta med andra deltagare inom ett event.
 
