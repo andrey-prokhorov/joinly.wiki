@@ -6,6 +6,26 @@
 
 Joinly driftsätts på [Railway](https://railway.app) via Docker-containers med automatisk CI/CD-pipeline kopplad till GitHub.
 
+### Varför Railway?
+
+Vi utvärderade flera alternativ och valde Railway av följande skäl:
+
+| Kriterium | Railway | Fly.io | Azure/Heroku |
+|-----------|---------|--------|--------------|
+| Docker-stöd | Direkt, utan extra lager | Ja | Ja, men mer konfiguration |
+| Persistent lagring (SQLite) | Railway Volumes, enkelt | Volumes finns men mer setup | Komplicerat för SQLite |
+| HTTPS | Automatiskt, ingen konfiguration | Automatiskt | Kräver certifikatkonfiguration |
+| CI/CD-integration | Railway CLI, fungerar i GitHub Actions | Fly CLI, liknande | Mer konfiguration |
+| Abstraktionsnivå | Rätt nivå för projektet | Liknande | För tungt för ett demoprojekt |
+
+**Avgörande faktorer:**
+- **SQLite + volymer**: Railway Volumes gav persistent lagring för SQLite utan att vi behövde byta databas eller hantera separata databastjänster.
+- **Ingen SSL-konfiguration**: Railway terminerar TLS automatiskt. Vi behövde inte hantera certifikat eller HTTPS-konfiguration i containern.
+- **Railway CLI i pipeline**: `railway redeploy` fungerar enkelt som ett steg i GitHub Actions med ett projekt-scopat token. Inget komplext deployment-API att lära sig.
+- **Projektnivå**: För ett demoprojekt med en SQLite-databas och två services är Railway rätt abstraktionsnivå. Azure eller GCP hade gett mer kraft men krävt avsevärt mer konfigurationstid utan att tillföra värde för kursen.
+
+Railway var inte felfritt — Deploy Hooks gick inte att hitta i UI:t och vi fick använda CLI istället. Se [Kurs3-Deploy-Logg](Kurs3-Deploy-Logg) för detaljer.
+
 ### Arkitektur
 
 ```

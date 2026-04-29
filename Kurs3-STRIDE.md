@@ -8,7 +8,7 @@
 
 ## Vad är STRIDE?
 
-STRIDE är ett ramverk för att systematiskt identifiera säkerhetshot. Varje bokstav representerar en hotkategori:
+STRIDE är ett ramverk för att systematiskt identifiera säkerhetshot. Varje bokstav representerar en hotkategori. OWASP Top 10 användes som bakgrundsreferens parallellt med analysen.
 
 | Bokstav | Kategori | Frågan vi ställer |
 |---------|----------|-------------------|
