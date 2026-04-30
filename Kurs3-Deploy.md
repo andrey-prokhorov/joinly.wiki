@@ -148,11 +148,15 @@ Båda services har `.dockerignore` som exkluderar:
 
 ### Översikt
 
+Deploy-workflowsen (`deploy-api.yml`, `deploy-app.yml`) triggas vid push till `main`. Branch protection kräver att alla ändringar går via PR och att CI (lint, build, tester) är grön innan merge. Deploy sker alltså automatiskt efter en godkänd och mergad PR.
+
 ```
-git push → deploy branch
+PR skapad → CI kör (lint, build, tester, Copilot review)
     │
-    ├── paths: api/** → Deploy API workflow
-    └── paths: app/** → Deploy App workflow
+    └── Merge till main
+            │
+            ├── paths: api/** → Deploy API workflow
+            └── paths: app/** → Deploy App workflow
 
 Varje workflow:
   1. Checkout kod
