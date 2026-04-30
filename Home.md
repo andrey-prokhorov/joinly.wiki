@@ -25,6 +25,7 @@ All dokumentation för Kurs 3 finns under sidor som börjar med **Kurs3**. Börj
 | [Kurs3-Deploy](Kurs3-Deploy) | Deployment på Railway |
 | [Kurs3-Deploy-Logg](Kurs3-Deploy-Logg) | Detaljerad deploy-logg |
 | [Kurs3-Incidenthantering](Kurs3-Incidenthantering) | Incidenthantering och post-mortem |
+| [Kurs3-Ovrigt](Kurs3-Ovrigt) | Ej implementerade features och framtida förbättringar |
 
 ---
 
