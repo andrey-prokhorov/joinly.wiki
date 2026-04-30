@@ -28,7 +28,7 @@ Vi utvärderade flera alternativ och valde Railway av följande skäl:
 - **Railway CLI i pipeline**: `railway redeploy` fungerar enkelt som ett steg i GitHub Actions med ett projekt-scopat token. Inget komplext deployment-API att lära sig.
 - **Projektnivå**: För ett demoprojekt med en SQLite-databas och två services är Railway rätt abstraktionsnivå. Azure eller GCP hade gett mer kraft men krävt avsevärt mer konfigurationstid utan att tillföra värde för kursen.
 
-Railway var inte felfritt — Deploy Hooks gick inte att hitta i UI:t och vi fick använda CLI istället. Se [Kurs3-Deploy-Logg](Kurs3-Deploy-Logg) för detaljer.
+Railway Deploy Hooks finns dokumenterade men är troligen begränsade till Pro-planen. Vi kör Hobby-planen och knappen finns inte i UI:t. Vi löste det med `railway redeploy` via CLI i CI, vilket fungerar lika bra i praktiken. Se [Kurs3-Deploy-Logg](Kurs3-Deploy-Logg) för detaljer.
 
 ### Arkitektur
 
@@ -58,7 +58,9 @@ HTTPS-trafiken krypteras hela vägen från webbläsaren till Railways edge. Där
 **Varför publika URLs (inte interna)?**
 App-servicen är en React SPA. Nginx serverar bara statiska filer; JavaScript-bundelln laddas ner till användarens webbläsare och kör där. API-anropen görs från webbläsaren, ut på internet. Webbläsaren har ingen tillgång till Railwys interna DNS, så `*.railway.internal`-adresser går inte att nå därifrån.
 
-Det finns ett alternativt mönster (beskrivet i [Railwys SPA-dokumentation](https://docs.railway.com/guides/spa-routing-configuration)) där man kör Caddy som reverse proxy framför frontend-servicen. Caddy lever inuti Railway-nätverket och kan proxya API-anrop via `backend.railway.internal`. Webbläsaren pratar aldrig med den interna adressen, det gör Caddy. Men det kräver att nginx byts ut mot Caddy och att all routing konfigureras om. Vi valde att hålla det enkelt: nginx serverar statiska filer, API:et är publikt, och webbläsaren pratar direkt med API:t.
+Det rätta alternativet är att låta nginx i App-containern proxya `/api/`-anrop till API:ts interna Railway-adress. Nginx kör inuti Railway-nätverket och når `api.railway.internal` utan problem. `VITE_API_BASE_URL` sätts till den relativa sökvägen `/api`, API-servicen kan stängas till privat (inte publikt exponerad) och URL:en exponeras aldrig i JavaScript-koden. Railway-dokumentationen beskriver samma mönster med Caddy, men nginx klarar det med ett enkelt `location`-block i `nginx.conf`.
+
+Vi valde att hålla det enkelt och använde publik URL istället. Det fungerar men är inte arkitekturellt korrekt: API:t måste vara publikt nåbart och URL:en syns i JavaScript-bundelln.
 
 ---
 
@@ -193,7 +195,7 @@ SHA-taggen gör varje bygge unikt och spårbart. Railway vet exakt vilken image-
 
 ### Railway CLI-triggering
 
-Istället för Railway Deploy Hooks (som var svåra att hitta i UI:t) används Railway CLI:
+Istället för Railway Deploy Hooks (troligen begränsade till Pro-planen, inte tillgängliga på Hobby) används Railway CLI:
 
 ```yaml
 - name: Trigga Railway-deploy
@@ -305,7 +307,7 @@ Pipeline blockerar deploy om antingen Trivy eller Grype hittar CRITICAL/HIGH med
 
 1. **Alltid `https://`** i miljövariabler. Saknas protokollet tolkar React/nginx det som relativ sökväg, vilket ger fel URL.
 2. **CORS_ORIGIN måste matcha exakt** det Origin-värde webbläsaren skickar (inkl. `https://`).
-3. **`VITE_API_BASE_URL` kräver nytt bygge** vid varje ändring. Det räcker inte att uppdatera Railway-variabeln.
+3. **`VITE_API_BASE_URL` kräver nytt bygge** vid varje ändring. Det räcker inte att uppdatera Railway-variabeln. Det rätta alternativet är nginx-proxy mot `api.railway.internal` med relativ URL `/api` — då försvinner beroendet av publik API-URL helt.
 4. **Volym-behörighet**: Railway monterar som root → `docker-entrypoint.sh` + `su-exec` krävs för non-root containers med SQLite.
 5. **Tom commit triggar inte path-filter**: `git commit --allow-empty` fungerar inte med `paths:`-filter i GitHub Actions. Lägg till en riktig filändring (t.ex. blank rad i `.dockerignore`).
 6. **Railway PORT-variabeln styr routingen** (inte `EXPOSE` i Dockerfilen). Vid bytet till `nginx-unprivileged` (port 8080) måste `PORT` uppdateras manuellt i Railway Variables. Containern startade och nginx lyssnade rätt, men Railway hittade den inte förrän variabeln ändrades till `8080`.
