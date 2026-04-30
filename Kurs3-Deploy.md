@@ -4,7 +4,7 @@
 
 > **Se även [[Kurs3-Deploy-Logg]]** för löpande dokumentation av deployment-processen: utmaningar, lösningar och reflektioner längs vägen.
 
-> **Registrering är stängd** i live-miljön. `REGISTRATION_ENABLED=false` är satt i Railway som kostnadsskydd mot oönskad trafik. Testinloggning bifogas vid inlämningen.
+> **Registrering är stängd** i live-miljön. `REGISTRATION_ENABLED=false` är satt i Railway som skydd mot obehöriga och trafik/kostnader. Testinloggning bifogas vid inlämningen.
 
 ## Deployment: Joinly på Railway
 

@@ -8,7 +8,7 @@
 * App (frontend): https://app-production-joinly.up.railway.app/
 * Api (backend): https://api-production-4072.up.railway.app/api/health
 
-> **Registrering är stängd** i live-miljön. `REGISTRATION_ENABLED=false` är satt i Railway som kostnadsskydd. Testinloggning bifogas vid inlämningen.
+> **Registrering är stängd** i live-miljön. `REGISTRATION_ENABLED=false` är satt i Railway som skydd mot obehöriga och trafik/kostnader. Testinloggning bifogas vid inlämningen.
 
 * Uptime Kuma för Joinly: https://uptime.coderebel.se/status/joinly
 
