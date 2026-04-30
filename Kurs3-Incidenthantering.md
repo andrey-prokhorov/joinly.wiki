@@ -16,7 +16,7 @@ Det vi har på plats som möjliggör incidentdetektering och utredning:
 - **Uptime-övervakning** (Uptime Kuma): en extern agent utanför Railway pingar `/api/health` och app-URL:en kontinuerligt och skickar Discord-alert om de slutar svara. Uptime Kuma körs som en Docker-container på en separat VPS — ett medvetet val för att övervakningsverktyget inte ska dela öde med det det övervakar. Om Railway går ner fortsätter Uptime Kuma att köra på sin egen server och skickar alert. Statussida: https://uptime.coderebel.se/status/joinly
 - **Metrics-dashboard** (Railway Observability): visar CPU, minne och kostnad för både API och App i realtid. Nås via Observability-fliken i Railway-projektet. Användbart för att snabbt se om en incident beror på resursutmattning.
 - **Strukturerad loggning** (Pino): varje autentiseringsförsök, behörighetsvägran och serverfel skrivs som JSON till stdout och fångas av Railway
-- **Rate limiting**: brute force-attacker mot `/api/auth/login` blockeras automatiskt efter 5 försök per 15 minuter per IP, och 3 försök per 15 minuter per e-postadress
+- **Rate limiting**: brute force-attacker mot `/api/auth/login` blockeras automatiskt efter 10 försök per 15 minuter per IP, och 5 försök per 15 minuter per e-postadress
 - **Token blacklist**: utloggade JWT:er registreras i databasen och kan inte återanvändas
 - **Newman API-tester**: kan köras manuellt för att verifiera att säkerhetskontrollerna fungerar korrekt efter en incident
 
@@ -117,7 +117,7 @@ Vid en brute force-incident ersätter du `login_success` med `login_failed` och 
    - Informera kontoinnehavaren.
 
 6. Post-mortem:
-   - Var rate limiting konfigurerat rätt? (max: 5/15 min per IP, 3/15 min per email)
+   - Var rate limiting konfigurerat rätt? (max: 10/15 min per IP, 5/15 min per email)
    - Täcker rate limiting alla auth-endpoints, inklusive /api/auth/register?
    - Bör vi sänka gränserna eller lägga till CAPTCHA?
 ```
