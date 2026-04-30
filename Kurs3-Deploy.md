@@ -2,7 +2,9 @@
 
 > Senast uppdaterad: 2026-05-27
 
-> **Se även [[Kurs3-Deploy-Logg]]** — löpande dokumentation av deployment-processen: utmaningar vi stötte på, hur vi löste dem och reflektioner längs vägen.
+> **Se även [[Kurs3-Deploy-Logg]]** för löpande dokumentation av deployment-processen: utmaningar, lösningar och reflektioner längs vägen.
+
+> **Registrering är stängd** i live-miljön. `REGISTRATION_ENABLED=false` är satt i Railway som kostnadsskydd mot oönskad trafik. Testinloggning bifogas vid inlämningen.
 
 ## Deployment: Joinly på Railway
 
