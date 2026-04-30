@@ -1,8 +1,8 @@
-# Kurs 3 — Övrigt och framtida förbättringar
+# Kurs 3: Övrigt och framtida förbättringar
 
 Den här sidan dokumenterar säkerhets- och infrastrukturfeatures som vi medvetet
 valt att inte implementera inom ramen för kursprojektet, men som hade varit
-standard i ett skarpt live-projekt. Att känna till vad som saknas — och varför —
+standard i ett skarpt live-projekt. Att känna till vad som saknas, och varför,
 är en del av ett moget DevSecOps-arbetssätt.
 
 ---
@@ -30,19 +30,19 @@ uppdaterings-PR:ar parallellt med allt annat.
 
 ### Code scanning (CodeQL)
 
-GitHub erbjuder inbyggd statisk kodanalys via CodeQL — gratis för publika repor.
+GitHub erbjuder inbyggd statisk kodanalys via CodeQL, gratis för publika repor.
 Det analyserar TypeScript-koden automatiskt vid varje push och letar efter:
 
 - Potentiella injektionssårbarheter (SQL, command injection)
 - Osäkra mönster för autentisering och auktorisering
-- Dataflödesanalys — t.ex. om otestad användarinput kan nå ett databasanrop
+- Dataflödesanalys, t.ex. om otestad användarinput kan nå ett databasanrop
 
 Vi har i stället en Newman-testsvit som aktivt testar SQL injection mot live-API:t,
 och vi genomförde en manuell STRIDE-hotmodellering (se [[Kurs3-STRIDE]]). CodeQL
 hade kompletterat det med kontinuerlig statisk analys av koden utan att kräva att
 vi skriver specifika testfall för varje angreppsvektor.
 
-**Varför vi inte aktiverat det:** CodeQL-analysen tar 5–15 minuter per körning
+**Varför vi inte aktiverat det:** CodeQL-analysen tar 5-15 minuter per körning
 och genererar ofta falska positiver som tar tid att granska och avfärda. Vi
 bedömde att befintlig Newman-testsvit och manuell säkerhetsanalys gav tillräcklig
 täckning för kursprojektets storlek.
@@ -52,16 +52,16 @@ täckning för kursprojektets storlek.
 ### Secret scanning
 
 GitHub Secret scanning varnar automatiskt om tokens, API-nycklar eller lösenord
-av känt format råkar committas till repot — inklusive i historiken.
+av känt format råkar committas till repot, inklusive i historiken.
 
 Vi hanterar detta manuellt: grep-baserad sökning i pre-commit-flödet, `.env` i
 `.gitignore`, och granskning av varje PR. I praktiken committas aldrig `.env`
 eftersom `.gitignore` blockerar det, men det skyddar inte mot att någon råkar
-klistra in ett hårdkodat lösenord i källkod. Secret scanning hade fångat det
-automatiskt.
+klistra in ett hårdkodat lösenord direkt i källkod. Secret scanning hade fångat
+det automatiskt.
 
-**Varför vi inte aktiverat det:** Ingen teknisk anledning — det är en
-en-klicks-aktivering under Settings → Security. I ett live-projekt hade det
+**Varför vi inte aktiverat det:** Ingen teknisk anledning. Det är en
+en-klicks-aktivering under Settings > Security. I ett live-projekt hade det
 aktiverats från dag ett utan tvekan.
 
 ---
@@ -70,18 +70,18 @@ aktiverats från dag ett utan tvekan.
 
 **Viktigt att skilja från branch protection**, som vi *har* aktiverat.
 
-Branch protection (Settings → Branches) är en gate på *koden*: det kräver att
+Branch protection (Settings > Branches) är en gate på *koden*: det kräver att
 en PR är godkänd av en reviewer och att CI är grön innan kod kan mergas till
 `main`. Det skyddar mot att dålig kod tar sig in i kodbasen.
 
-Environment protection rules (Settings → Environments) är en separat gate
+Environment protection rules (Settings > Environments) är en separat gate
 specifikt på *deploy-steget* i en workflow. Man skapar en namngiven miljö,
 t.ex. "production", och kopplar den till deploy-jobbet i `deploy-api.yml`.
 Sedan kan man kräva att en eller flera personer klickar "Approve" i GitHub UI
-innan det jobbet får köra — även om koden redan är mergad och CI är grön.
+innan det jobbet får köra, även om koden redan är mergad och CI är grön.
 
-I vår nuvarande pipeline händer detta automatiskt: kod mergas till `main` →
-CI är grön → Docker-image byggs → Railway deployas. Ingen människa approvar
+I vår nuvarande pipeline händer detta automatiskt: kod mergas till `main`,
+CI är grön, Docker-image byggs och Railway deployas. Ingen människa approvar
 det sista steget. I ett live-projekt med riktiga användare hade vi lagt till
 detta godkännandesteg som ett sista skyddslager före produktion.
 
@@ -99,12 +99,12 @@ Det skapar en strukturell konflikt med vår rate limiting: login-endpointen
 tillåter max 5 försök per e-postadress per 15 minuter, och kvoten lagras
 in-memory i Express-processen på Railway.
 
-Upprepade CI-körningar under felsökning konsumerade kvoten — efterföljande
-körningar med korrekta credentials blockerades av rate limitern, inte av fel
-lösenord. Problemet är att testerna och säkerhetsfunktionen motarbetar varandra
-i samma miljö.
+Upprepade CI-körningar under felsökning konsumerade kvoten, och efterföljande
+körningar med korrekta credentials blockerades av rate limitern i stället för
+att misslyckas på fel lösenord. Problemet är att testerna och säkerhetsfunktionen
+motarbetar varandra i samma miljö.
 
-**Nuvarande lösning:** `|| true` på test-steget i workflowen — testerna kör
+**Nuvarande lösning:** `|| true` på test-steget i workflowen. Testerna kör
 alltid och rapporten laddas upp som artifact, men steget blockerar aldrig merge.
 Det är ett medvetet kompromissval som dokumenteras här.
 
@@ -138,12 +138,12 @@ Railway, inga rate limiting-konflikter, och testerna fungerar på varje PR.
 ## Röda "Deployments" i GitHub-sidopanelen
 
 GitHub visar röda deployment-markeringar i repots högra sidopanel. Det beror på
-en Railway–GitHub-integration som kopplades ihop tidigt i projektet (Kurs 2).
+en Railway-GitHub-integration som kopplades ihop tidigt i projektet (Kurs 2).
 Den integrationen försöker deploya direkt från varje GitHub-push utan att bygga
 en Docker-image, vilket inte fungerar med vår nuvarande arkitektur och därför
 failar.
 
-Den aktiva deployment-pipelinen — GitHub Actions → Docker → GHCR →
-Railway CLI redeploy — dokumenteras i [[Kurs3-Deploy]]. Den gamla integrationen
+Den aktiva deployment-pipelinen, GitHub Actions > Docker > GHCR >
+Railway CLI redeploy, dokumenteras i [[Kurs3-Deploy]]. Den gamla integrationen
 är inaktiv i praktiken men syns fortfarande i GitHub UI och kan inte enkelt
 tas bort utan att koppla bort den från Railway-sidan.
