@@ -2,6 +2,8 @@
 
 > Senast uppdaterad: 2026-05-27
 
+> **Se även [[Kurs3-Deploy-Logg]]** — löpande dokumentation av deployment-processen: utmaningar vi stötte på, hur vi löste dem och reflektioner längs vägen.
+
 ## Deployment: Joinly på Railway
 
 Joinly driftsätts på [Railway](https://railway.app) via Docker-containers med automatisk CI/CD-pipeline kopplad till GitHub.
