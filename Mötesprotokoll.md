@@ -1,3 +1,31 @@
+# Mötesprotokoll - Tisdag 28 april
+Genomgang av projekt och underlag inför presentation
+
+# Mötesprotokoll - Torsdag 23 april
+
+* deploy gitops GH Actions -> Docker -> Railway
+* Docker Hub och GHCR
+
+# Mötesprotokoll - Tisdag 21 april
+
+Agenda idag:
+* Loggning med Pino
+* STRIDE
+* Loggning med Pino
+* dockerfile och deploy
+* Repot har flera gmala branches?
+
+# Mötesprotokoll - Onsdag 16 april
+
+vi går ingeom Slutprojektet + Workshop
+diskuterar tidplan, kravspec, nuvarande projekt status
+Plattform för deploy - railway som vi har nu, vercel eller AWS.
+
+# Mötesprotokoll - Onsdag 19 mars
+
+* Retro på förra
+* Genomgång på nya projektet - Slutprojektet
+
 # Mötesprotokoll - Tisdag 3 mars
 Genomgång inför redovisning
 
